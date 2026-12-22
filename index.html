@@ -24,12 +24,12 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:
 select{width:100%;height:54px;padding:0;border:0;background:var(--bg);font-size:18px;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mapcol{grid-area:map;position:relative}
-#view{position:relative;overflow:auto;background:#eff1f1;height:clamp(270px,46vh,600px);height:clamp(270px,46dvh,600px);touch-action:pan-x pan-y pinch-zoom;scrollbar-width:none}
+#view{position:relative;overflow:auto;background:#eff1f1;aspect-ratio:1512/864;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:none}
 .zoom{position:absolute;z-index:3;right:10px;bottom:10px;display:flex;background:#fff;border-radius:10px;box-shadow:0 1px 5px #0003}
 .zoom button{width:46px;height:46px;padding:0;border:0;background:none;color:#16191a;font-size:22px;cursor:pointer;display:grid;place-items:center}
 .chips{grid-area:chips;display:flex;border-top:1px solid var(--line)}
 .chip{flex:1 1 0;min-height:64px;padding:8px 4px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;font-size:14.5px;line-height:1.25;text-align:center}
-.chip.act{background:var(--line)}.chip[aria-pressed=false]{color:var(--mute);text-decoration:line-through}.chip[aria-pressed=false] svg{opacity:.35}
+.chip.act{background:var(--line)}
 aside{grid-area:info;padding:18px 16px 22px}
 aside h2{font-size:1em;font-weight:500;color:var(--mute);line-height:1.4}aside h2.b{font-size:1.4em;font-weight:700;color:var(--ink);line-height:1.3}
 aside p{margin-top:10px}aside ol{list-style:none;margin:14px 0 0;padding:0}
@@ -58,11 +58,11 @@ footer{padding:8px 16px;color:var(--mute);font-size:14px}
 .hide{display:none}
 /* 滑鼠移到下方器材按鈕：地圖上同類標示閃爍，其他標示淡化 */
 #marks#marks.hl .mk{opacity:.12}#marks#marks.hl .mk.fl{opacity:1}
-.mk.fl>*{transform-box:fill-box;transform-origin:center;animation:fl .9s ease-in-out infinite}
+.mk.fl .in>*{transform-box:fill-box;transform-origin:center;animation:fl .9s ease-in-out infinite}
 .mk.fl .hit{fill:#ffd400;fill-opacity:.75;stroke:#c8102e;stroke-width:2.5;animation:halo .9s ease-in-out infinite}.mk.fl.k-sign .hit{stroke:#00733f}
 /* 人物經過時，沿途的滅火器、消防栓、急救設備閃爍；經過後保持清楚顯示 */
 #marks#marks .mk.seen{opacity:1}
-.mk.near>*{transform-box:fill-box;transform-origin:center;animation:fl .55s ease-in-out infinite}
+.mk.near .in>*{transform-box:fill-box;transform-origin:center;animation:fl .55s ease-in-out infinite}
 .mk.near .hit{fill:#ffd400;fill-opacity:.9;stroke:#c8102e;stroke-width:3;animation:halo .55s ease-in-out infinite}
 @keyframes fl{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 @keyframes halo{0%,100%{transform:scale(.7);opacity:0}50%{transform:scale(1.5);opacity:1}}
@@ -102,7 +102,7 @@ aside li:last-child>b.go{background:#00733f}
 details{border:0}summary{background:var(--soft);border-radius:6px;padding:0 16px}details ol{margin-top:0}
 #clear{background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;padding:0 18px;border-radius:6px;margin-top:12px}
 .chips{border:0}.chip{color:#fff;font-weight:700}.chip[data-k=sign]{background:#00733f}.chip[data-k=ext]{background:#c8102e}.chip[data-k=hyd]{background:#a30d25}.chip[data-k=aid]{background:#2c4a66}
-.chip.act{box-shadow:inset 0 -6px #ffd43b}.chip[aria-pressed=false]{background:#5c6b77;color:#fff}
+.chip.act{box-shadow:inset 0 -6px #ffd43b}.chip[aria-pressed=true]{box-shadow:inset 0 0 0 5px #ffd43b}
 footer{background:var(--soft);border:0!important}
 #zone rect{fill:#7fd3a6}
 /* 提醒文字併入標題列；縮放鈕：橫式在標題列、直式在選單旁，都不佔地圖空間 */
@@ -118,6 +118,14 @@ header .zoom{border-right:1px solid #ffffff59;border-radius:0;margin-right:2px;p
 @media(max-width:899px){header.on h1{display:none}#alert{font-size:20px;margin:0 6px 0 0;padding:6px 8px}}
 @media(max-width:380px){#alert{font-size:18.5px}}
 @media(orientation:landscape) and (min-width:600px) and (max-height:520px){header{min-height:50px}#alert{font-size:18px;padding:4px 12px}.pick{padding-right:14px}}
+/* 直式：預設剛好全覽；放大後地圖框自動加高 */
+@media(max-width:899px) and (orientation:portrait),(max-width:599px){#view.in{aspect-ratio:auto;height:46vh;height:46dvh}}
+@media(min-width:900px),(orientation:landscape) and (min-width:600px){#view{aspect-ratio:auto}}
+.in,.k{transform-box:view-box;transform-origin:0 0}.mk .in{transform:scale(var(--m,1))}.mk.on .in,.mk.near .in,.mk.fl .in{transform:scale(var(--k,1))}
+/* 滅火器數量多，手機上閃爍時縮小，避免疊在一起 */
+.mini .mk.fl.k-ext:not(.near):not(.on) .in{transform:scale(1.15)}.mini .mk.fl.k-ext .hit{r:12px}
+.k{transform:scale(var(--k,1))}.w{stroke-width:calc(var(--s)*var(--k,1))}
+.mini .s{display:none!important}.mini .r{transform:scale(1.4)}.mini .m{transform:scale(1.15)}html[lang=vi] .mini .r{transform:scale(1.25)}.mini .t{transform:scale(1.5)}
 </style>
 </head>
 <body>
@@ -252,7 +260,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 /* ---- 中文／越南文 ---- */
 let lang='zh';try{if(localStorage.getItem('lang')=='vi')lang='vi'}catch(e){}
 const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在哪裡？',full:'全圖',foot:'示意圖，實際位置以現場為準',
- g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'顯示或隱藏器材',zi:'放大',zo:'縮小',other:'Tiếng Việt',
+ g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'按一下閃爍提示，再按一下關閉',zi:'放大',zo:'縮小',other:'Tiếng Việt',
  k:{sign:['緊急出口','處'],ext:['滅火器','支'],hyd:['消防栓','處'],aid:['急救設備','處']},
  d:{左:'左方',右:'右方',上:'上方',下:'下方'},
  enter:(d,z)=>`往圖面${d}，進入「${z}」`,leave:(d,n,s)=>`往圖面${d}，由「${n}」到戶外（${s}）`,first:d=>`往圖面${d}走`,exit:'出口：',
@@ -261,7 +269,7 @@ const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在
  outT:'這個位置在廠房外或開放空間',outA:'請遠離建築物',outP:'請遠離建築物，依廠內規定前往集合點。',noT:'原圖沒有畫出這個空間通往戶外的門，無法顯示方向。請依現場的緊急出口標示行動。',noA:'請依現場緊急出口標示行動',
  homeT:'點一下您的位置',homeP:'看逃生方向與最近的器材。點圖示可看使用步驟。'},
 vi:{title:'Sơ đồ thoát hiểm',where:'Tôi đang ở',pick:'Tôi đang ở đâu?',full:'Toàn bản đồ',foot:'Sơ đồ minh họa, vị trí thực tế theo hiện trường',
- g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Hiện hoặc ẩn thiết bị',zi:'Phóng to',zo:'Thu nhỏ',other:'中文',
+ g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Nhấn để nhấp nháy, nhấn lần nữa để tắt',zi:'Phóng to',zo:'Thu nhỏ',other:'中文',
  k:{sign:['Lối thoát','vị trí'],ext:['Bình chữa cháy','bình'],hyd:['Họng nước','vị trí'],aid:['Sơ cứu','vị trí']},
  d:{左:'bên trái',右:'bên phải',上:'phía trên',下:'phía dưới'},
  enter:(d,z)=>`Đi về ${d} bản đồ, vào “${z}”`,leave:(d,n,s)=>`Đi về ${d} bản đồ, ra ngoài qua “${n}” (${s})`,first:d=>`Đi về ${d} bản đồ`,exit:'Cửa ra: ',
@@ -316,7 +324,7 @@ aid:()=>'<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#fff" stroke=
 const K={sign:SIGN,ext:EXT,hyd:HYD,aid:AID},cnt={sign:SIGN.length,ext:EXT.reduce((a,b)=>a+b[2],0),hyd:HYD.length,aid:1};
 const where=(x,y)=>{const z=zoneOf(x,y);return z?z[0]:(x>1194&&x<1276&&y<301?'吸菸區、資源回收區':'廠房外')};
 const items=[];for(const k in K)K[k].forEach(p=>items.push({k,x:p[0],y:p[1],n:p[2]||1,w:where(p[0],p[1])}));
-$('marks').innerHTML=items.map((m,i)=>`<g class="mk k-${m.k}" data-i="${i}" role="button" tabindex="0" transform="translate(${m.x} ${m.y})">${hit}${ic[m.k](m.n)}</g>`).join('');
+$('marks').innerHTML=items.map((m,i)=>`<g class="mk k-${m.k}" data-i="${i}" role="button" tabindex="0" transform="translate(${m.x} ${m.y})"><g class="in">${hit}${ic[m.k](m.n)}</g></g>`).join('');
 const locs=L.flatMap(g=>g.slice(1));
 
 /* ---- 說明欄 ---- */
@@ -337,10 +345,9 @@ const home=()=>{again=home;say('');$('marks').classList.remove('dim');$('info').
 const mark=a=>document.querySelectorAll('.mk').forEach(g=>g.classList.toggle('on',a.includes(+g.dataset.i)));
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const draw=(l,c,alt)=>{const d='M'+l.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');let a='',acc=0,next=26;for(let k=1;k<l.length;k++){const[x,y]=l[k-1],[u,v]=l[k],n=Math.hypot(u-x,v-y),t=Math.atan2(v-y,u-x)*57.2958;while(still.matches&&next<acc+n){const f=(next-acc)/n;a+=`<path transform="translate(${x+(u-x)*f} ${y+(v-y)*f}) rotate(${t})" d="M-3 -3.4L2.5 0L-3 3.4" fill="none" stroke="#fff" stroke-width="2"></path>`;next+=42}acc+=n}
- if(!still.matches&&!alt){const n=Math.max(2,Math.round(acc/42)),T=acc/75;for(let k=0;k<n;k++)a+=`<path d="M-3 -3.4L2.5 0L-3 3.4" fill="none" stroke="#fff" stroke-width="2"><animateMotion dur="${T.toFixed(2)}s" begin="${(-k*T/n).toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"></animateMotion></path>`}
+ if(!still.matches&&!alt){const n=Math.max(2,Math.round(acc/(42*Math.max(1,Math.min(2.2,.56/zoom))))),T=acc/75;for(let k=0;k<n;k++)a+=`<g><path class="k" d="M-3 -3.4L2.5 0L-3 3.4" fill="none" stroke="#fff" stroke-width="2"></path><animateMotion dur="${T.toFixed(2)}s" begin="${(-k*T/n).toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"></animateMotion></g>`}
  const e=l[l.length-1],q=l[l.length-2],t=Math.atan2(e[1]-q[1],e[0]-q[0])*57.2958;
- return`<path d="${d}" fill="none" stroke="#fff" stroke-width="${alt?7:12}" stroke-linejoin="round"></path><path d="${d}" fill="none" stroke="${c}" stroke-width="${alt?3.5:8}" stroke-linejoin="round" ${alt?'stroke-dasharray="9 7"':''}></path>${alt?'':a}<path transform="translate(${e[0]} ${e[1]}) rotate(${t})" d="M-3 -14L20 0L-3 14z" fill="${c}" stroke="#fff" stroke-width="2"></path>`};
-let follow=false;
+ return`<path d="${d}" fill="none" stroke="#fff" class="w" style="--s:${alt?6:12}px" stroke-linejoin="round"></path><path d="${d}" fill="none" stroke="${c}" class="w" style="--s:${alt?3:8}px" stroke-linejoin="round" ${alt?'stroke-dasharray="9 7"':''}></path>${alt?'':a}<g transform="translate(${e[0]} ${e[1]}) rotate(${t})"><path class="k" d="M-3 -10L15 0L-3 10z" fill="${c}" stroke="#fff" stroke-width="2"></path></g>`};
 /* ---- 人物：戴安全帽的員工，先揮手，再沿綠色路線跑到出口，重複播放 ---- */
 const limb=(id,x,y,k,f,c,c2,w)=>`<g id="${id}"><path d="M${x} ${y}V${k}" stroke="${c}" stroke-width="${w}"></path><g id="${id}2"><path d="M${x} ${k}V${f}" stroke="${c2}" stroke-width="${w}"></path>${w>5?`<path d="M${x} ${f}h5" stroke="#20262b" stroke-width="5.5"></path>`:`<circle cx="${x}" cy="${f+1}" r="2.8" fill="#f0b68c" stroke="none"></circle>`}</g></g>`;
 const MAN=`<g id="body" fill="none" stroke-linecap="round" stroke-linejoin="round">${limb('ab',0,-36,-28,-20,'#174f80','#174f80',4.6)}${limb('lb',0,-20,-11,-2.5,'#1c3047','#1c3047',6)}${limb('lf',0,-20,-11,-2.5,'#28456a','#28456a',6)}<path d="M0 -35V-22" stroke="#ff7a00" stroke-width="13"></path><path d="M-6 -28H6" stroke="#fff27a" stroke-width="3" stroke-linecap="butt"></path><circle cx="1" cy="-48" r="7.6" fill="#f6c39c"></circle><circle cx="5" cy="-48" r="1.2" fill="#20262b"></circle><path d="M3 -44.2q2 1.4 4 .2" stroke="#8a3b1e" stroke-width="1.3"></path><path d="M-7.6 -49.5a8.6 8.6 0 0 1 17.2 0h3.4" fill="#ffd400" stroke="#d9a900" stroke-width="1.4"></path>${limb('af',0,-36,-28,-20,'#1f6cab','#1f6cab',4.6)}</g>`;
@@ -354,7 +361,7 @@ function act(l){
  cancelAnimationFrame(raf);unmark();
  const acc=[0];for(let k=1;k<l.length;k++)acc.push(acc[k-1]+Math.hypot(l[k][0]-l[k-1][0],l[k][1]-l[k-1][1]));
  const len=acc[acc.length-1],run=len?Math.min(7500,Math.max(1300,len*9)):0,WAVE=1500,END=1500,eq=along(l,acc);let face=l[1]&&l[1][0]<l[0][0]?-1:1,t0=0;
- const put=(x,y,lean,op)=>{const s=Math.max(1,Math.min(2.2,.95/zoom));$('man').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s*face} ${s}) rotate(${lean})`);$('man').setAttribute('opacity',op);if(follow&&!wide.matches)cam(x,y)};
+ const put=(x,y,lean,op)=>{const s=Math.max(1,Math.min(2.5,.95/zoom));$('man').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s*face} ${s}) rotate(${lean})`);$('man').setAttribute('opacity',op);};
  const wave=w=>{pose({af:-108+Math.sin(w/95)*8,af2:-48+Math.sin(w/95)*26,ab:12,lb:7,lf:-7});put(l[0][0],l[0][1]-Math.abs(Math.sin(w/190))*5,0,1)};
  wave(150);if(still.matches){eq.forEach(e=>e.g.classList.add('seen'));return}
  const pass=d=>eq.forEach(e=>{e.g.classList.toggle('near',d>e.at-40&&d<e.at+150);e.g.classList.toggle('seen',d>e.at-40)});
@@ -366,11 +373,11 @@ function act(l){
    else{const g=q-WAVE-run;pose({af:-115,af2:-40,ab:115,ab2:40,lf:-10,lb:10});put(x,y-Math.abs(Math.sin(g/110))*8,0,Math.min(1,Math.max(0,(END-g)/200)))}}
   raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
 function locate(x,y,name){
- again=()=>locate(x,y,name);follow=true;if(!wide.matches)setZ(Math.max(zoom,PHONE_ZOOM),x-OX,y-OY);
+ again=()=>locate(x,y,name);setZ(0);
  const c0=ci(x,y),area=x>1194&&x<1276&&y<301;
- const rip=c=>`<circle class="rip ${c}" cx="${x}" cy="${y}" r="58" fill="#00733f22" stroke="#00733f" stroke-width="3"></circle>`,zz=area?null:zoneOf(x,y);
+ const rip=c=>`<circle class="rip ${c}" r="${zoom<.5?40:58}" fill="#00733f22" stroke="#00733f" stroke-width="3"></circle>`,zz=area?null:zoneOf(x,y);
  $('zone').innerHTML=zz?zz.slice(2).map(q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]-q[0]}" height="${q[3]-q[1]}"></rect>`).join(''):'';
- $('me').innerHTML=`<g pointer-events="none">${rip('')}${rip('b')}<circle cx="${x}" cy="${y}" r="6" fill="#00733f" stroke="#fff" stroke-width="2"></circle><g transform="translate(${x} ${y+27})"><path d="M-7 -12L0 -21L7 -12z" fill="#00733f"></path><rect x="-41" y="-13" width="82" height="26" rx="13" fill="#00733f" stroke="#fff" stroke-width="2"></rect><text y="6" font-size="17" fill="#fff">${u().here}</text></g><g id="man">${MAN}</g></g>`;act([[x,y]]);
+ $('me').innerHTML=`<g pointer-events="none"><g transform="translate(${x} ${y})"><g class="k">${rip('')}${rip('b')}<circle r="6" fill="#00733f" stroke="#fff" stroke-width="2"></circle><g transform="translate(0 27)"><path d="M-7 -12L0 -21L7 -12z" fill="#00733f"></path><rect x="-41" y="-13" width="82" height="26" rx="13" fill="#00733f" stroke="#fff" stroke-width="2"></rect><text y="6" font-size="17" fill="#fff">${u().here}</text></g></g></g><g id="man">${MAN}</g></g>`;act([[x,y]]);
  $('routes').innerHTML='';mark([]);
   if(!zoneOf(x,y)||area||(out[c0]&&!name)){say(u().outA);$('info').innerHTML=`<h2 class="b">${u().outT}</h2><p>${u().outP}</p>${ASSEMBLY?`<p>${u().asm}<b>${esc(ASSEMBLY)}</b></p>`:''}${call()}${btn()}`;return}
  const z=zoneOf(x,y),F=field(snapIn(x,y)),ex=EXITS.filter(e=>e.use&&F.D[e.c]<1e14).sort((a,b)=>F.D[a.c]-F.D[b.c]);
@@ -387,47 +394,47 @@ function locate(x,y,name){
 function show(i){again=()=>show(i);cancelAnimationFrame(raf);const m=items[i],s=USE[lang][m.k],k=u().k[m.k],h=k[0]+(m.k=='ext'?` ${m.n} ${k[1]}`:'');$('routes').innerHTML='';$('me').innerHTML='';$('zone').innerHTML='';unmark();$('where').value='';mark([i]);
  $('marks').classList.remove('dim');say(`${h}｜${T(m.w)}`,m.k!='sign');
  $('info').innerHTML=`<h2>${esc(T(m.w))}</h2><p class="big ${m.k=='sign'?'':'eqb'}">${h}</p>${li(num(s[1]))}<p>${s[2]}</p>${call()}${btn()}`}
-const reset=()=>{cancelAnimationFrame(raf);$('routes').innerHTML='';$('me').innerHTML='';$('zone').innerHTML='';unmark();mark([]);$('where').value='';home()};
+const reset=()=>{lock='';flash('');cancelAnimationFrame(raf);$('routes').innerHTML='';$('me').innerHTML='';$('zone').innerHTML='';unmark();mark([]);$('where').value='';home()};
 
 /* ---- 縮放與操作 ---- */
-const wide=matchMedia('(min-width:900px) and (min-height:521px)'),PHONE_ZOOM=1.15;let zoom=1;const OX=40,OY=196,SW=1512,SH=864,view=$('view');
+let lock='',mute='';let zoom=1;const OX=40,OY=196,SW=1512,SH=864,view=$('view');
 const fit=()=>Math.min(view.clientWidth/SW,view.clientHeight/SH);
-const setZ=(z,ax,ay)=>{const px=ax??(view.scrollLeft+view.clientWidth/2)/zoom,py=ay??(view.scrollTop+view.clientHeight/2)/zoom;zoom=Math.max(fit(),Math.min(2.6,z));$('stage').style.width=SW*zoom+'px';$('stage').style.height=SH*zoom+'px';$('plan').style.transform=`scale(${zoom}) translate(${-OX}px,${-OY}px)`;view.scrollLeft=px*zoom-view.clientWidth/2;view.scrollTop=py*zoom-view.clientHeight/2};
-const cam=(x,y)=>{view.scrollLeft=(x-OX)*zoom-view.clientWidth/2;view.scrollTop=(y-OY)*zoom-view.clientHeight/2};
-for(const e of['pointerdown','wheel'])view.addEventListener(e,()=>{follow=false},{passive:true});
-const go=id=>{const l=locs.find(l=>l[0]==id);if(!l)return;$('where').value=id;setZ(zoom,l[2]-OX,l[3]-OY);locate(l[2],l[3],l[1])};
-$('zi').onclick=()=>setZ(zoom*1.35);$('zo').onclick=()=>setZ(zoom/1.35);$('zf').onclick=()=>{follow=false;setZ(0)};
+const setZ=(z,ax,ay)=>{const px=ax??(view.scrollLeft+view.clientWidth/2)/zoom,py=ay??(view.scrollTop+view.clientHeight/2)/zoom;
+ view.classList.toggle('in',z>fit()*1.04);const f=fit();zoom=Math.max(f,Math.min(2.6,z));
+ $('stage').style.width=SW*zoom+'px';$('stage').style.height=SH*zoom+'px';
+ /* 畫面越小，路線、人物與重點器材就相對放大 */
+ const p=$('plan');p.style.setProperty('--k',Math.max(1,Math.min(2.2,.56/zoom)).toFixed(2));p.style.setProperty('--m',zoom<.5?1.3:1);p.classList.toggle('mini',zoom<.5);
+ p.style.transform=`scale(${zoom}) translate(${-OX}px,${-OY}px)`;view.scrollLeft=px*zoom-view.clientWidth/2;view.scrollTop=py*zoom-view.clientHeight/2};
+const go=id=>{const l=locs.find(l=>l[0]==id);if(!l)return;$('where').value=id;locate(l[2],l[3],l[1])};
+$('zi').onclick=()=>setZ(Math.max(zoom*1.4,zoom<.45?.62:0));$('zo').onclick=()=>setZ(zoom/1.35);$('zf').onclick=()=>{setZ(0)};
 $('stage').onclick=e=>{const g=e.target.closest('.mk');if(g)return show(+g.dataset.i);const r=$('stage').getBoundingClientRect();$('where').value='';locate((e.clientX-r.left)/zoom+OX,(e.clientY-r.top)/zoom+OY)};
 $('marks').onkeydown=e=>{const g=e.target.closest('.mk');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();show(+g.dataset.i)}};
 $('where').onchange=e=>{if(e.target.value)go(e.target.value);else reset()};
 $('info').onclick=e=>{if(e.target.id=='clear')reset()};
-/* 器材按鈕：滑鼠移入（或鍵盤移到）就閃爍，移開就停；手機點一下會顯示全圖並閃爍 5 秒 */
-let ft=0;const flash=k=>{clearTimeout(ft);$('marks').classList.toggle('hl',!!k);document.querySelectorAll('.mk').forEach(g=>g.classList.toggle('fl',!!k&&g.classList.contains('k-'+k)));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('act',c.dataset.k==k))};
-let touch=false;$('chips').addEventListener('pointerdown',e=>{touch=e.pointerType!='mouse'});
-$('chips').addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const b=e.target.closest('.chip');flash(b&&b.getAttribute('aria-pressed')=='true'?b.dataset.k:'')});
-$('chips').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')flash('')});
-$('chips').addEventListener('keydown',()=>{touch=false});
-$('chips').addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b&&b.matches(':focus-visible'))flash(b.dataset.k)});
-$('chips').addEventListener('focusout',()=>flash(''));
-$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
- if(touch||!matchMedia('(hover:hover)').matches){follow=false;setZ(0);view.scrollIntoView({block:'nearest'});flash(b.dataset.k);ft=setTimeout(()=>flash(''),5000);return}const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('.k-'+b.dataset.k).forEach(g=>g.classList.toggle('hide',!on));flash(on?b.dataset.k:'')};
+/* 器材按鈕：按一下開啟閃爍（持續顯示），再按一下關閉；電腦滑鼠移上去可先預覽 */
+const flash=k=>{$('marks').classList.toggle('hl',!!k);document.querySelectorAll('.mk').forEach(g=>g.classList.toggle('fl',!!k&&g.classList.contains('k-'+k)));document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('act',c.dataset.k==k);c.setAttribute('aria-pressed',c.dataset.k==lock)})};
+$('chips').addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const b=e.target.closest('.chip'),k=b?b.dataset.k:'';if(k!=mute)mute='';flash(k&&k!=mute?k:lock)});
+$('chips').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){mute='';flash(lock)}});
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+ if(lock==k){lock='';mute=k}else{lock=k;mute='';setZ(0);view.scrollIntoView({block:'nearest'})}
+ flash(lock)};
 new MutationObserver(()=>{const p=$('info');p.classList.remove('in');void p.offsetWidth;p.classList.add('in');p.scrollTop=0}).observe($('info'),{childList:true});
 const labels=[...document.querySelectorAll('#plan .r,#plan .m,#plan .t')].map(d=>({d,e:d.querySelector('span')||d,zh:d.textContent,fs:d.style.fontSize}));
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
- const w=$('where').value,off=[...document.querySelectorAll('.chip[aria-pressed=false]')].map(b=>b.dataset.k),x=u();
+ const w=$('where').value,x=u();
  document.documentElement.lang=l=='vi'?'vi':'zh-Hant';document.title=x.title;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]);
  $('lang').textContent=x.other;$('lang').lang=l=='vi'?'zh-Hant':'vi';
  view.setAttribute('aria-label',x.map);$('chips').setAttribute('aria-label',x.filter);$('zi').setAttribute('aria-label',x.zi);$('zo').setAttribute('aria-label',x.zo);$('zf').setAttribute('aria-label',x.full);
  for(const b of labels){const m=l=='vi'&&ML[b.zh];b.e.textContent=m?m[0]:b.zh;b.d.style.fontSize=m?m[1]+'px':b.fs}
  $('where').innerHTML=`<option value="">${x.pick}</option>`+L.map(([,...a],i)=>`<optgroup label="${x.g[i]}">${a.map(q=>`<option value="${q[0]}">${esc(T(q[1]))}</option>`).join('')}</optgroup>`).join('');$('where').value=w;
- $('chips').innerHTML=Object.keys(K).map(k=>`<button class="chip" data-k="${k}" aria-label="${x.k[k][0]} ${cnt[k]} ${x.k[k][1]}" aria-pressed="${!off.includes(k)}"><svg width="28" height="28" viewBox="-13 -13 26 26" font-weight="700" text-anchor="middle" aria-hidden="true">${ic[k](1)}</svg><span>${x.k[k][0]} ${cnt[k]}</span></button>`).join('');
+ $('chips').innerHTML=Object.keys(K).map(k=>`<button class="chip" data-k="${k}" aria-label="${x.k[k][0]} ${cnt[k]} ${x.k[k][1]}" aria-pressed="${k==lock}"><svg width="28" height="28" viewBox="-13 -13 26 26" font-weight="700" text-anchor="middle" aria-hidden="true">${ic[k](1)}</svg><span>${x.k[k][0]} ${cnt[k]}</span></button>`).join('');
  document.querySelectorAll('.mk').forEach(g=>{const m=items[g.dataset.i];g.setAttribute('aria-label',`${x.k[m.k][0]}${m.k=='ext'?' '+m.n+' '+x.k.ext[1]:''}，${T(m.w)}`)});
- (again||home)();if(w)$('where').value=w}
+ flash(lock);(again||home)();if(w)$('where').value=w}
 $('lang').onclick=()=>setLang(lang=='vi'?'zh':'vi');
 const row=matchMedia('(min-width:900px),(orientation:landscape) and (min-width:600px)'),zb=document.querySelector('.zoom');
 const put=()=>{if(row.matches)$('lang').before(zb);else document.querySelector('.pick').append(zb)};row.addEventListener('change',put);put();
-const lay=()=>setZ(wide.matches?0:PHONE_ZOOM,950-OX,560-OY);
+const lay=()=>setZ(0);
 setLang(lang);lay();
 /* 旋轉螢幕或改變視窗大小時重新計算 */
 let vw=view.clientWidth;const ro=new ResizeObserver(()=>{if(Math.abs(view.clientWidth-vw)<2)return;vw=view.clientWidth;lay()});ro.observe(view);
