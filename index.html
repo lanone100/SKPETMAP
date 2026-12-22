@@ -258,8 +258,8 @@ const L=[['機台',['husky3','Husky#3',700,416],['husky4','Husky#4',570,420],['h
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 
 /* ---- 中文／越南文 ---- */
-let lang='zh';try{if(localStorage.getItem('lang')=='vi')lang='vi'}catch(e){}
-const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在哪裡？',full:'全圖',foot:'示意圖，實際位置以現場為準',
+const VER='1222-1505';let lang='zh';try{if(localStorage.getItem('lang')=='vi')lang='vi'}catch(e){}
+const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在哪裡？',full:'全圖',foot:'示意圖，實際位置以現場為準　版本 '+VER,
  g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'按一下閃爍提示，再按一下關閉',zi:'放大',zo:'縮小',other:'Tiếng Việt',
  k:{sign:['緊急出口','處'],ext:['滅火器','支'],hyd:['消防栓','處'],aid:['急救設備','處']},
  d:{左:'左方',右:'右方',上:'上方',下:'下方'},
@@ -268,7 +268,7 @@ const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在
  near:'最近',call:'通報',c119:'火警、重傷，通知警衛室撥 <b class="red">1119</b>',tel:'，廠內緊急電話 ',end:'',asm:'集合點：',clear:'重新選擇',loc:'',
  outT:'這個位置在廠房外或開放空間',outA:'請遠離建築物',outP:'請遠離建築物，依廠內規定前往集合點。',noT:'原圖沒有畫出這個空間通往戶外的門，無法顯示方向。請依現場的緊急出口標示行動。',noA:'請依現場緊急出口標示行動',
  homeT:'點一下您的位置',homeP:'看逃生方向與最近的器材。點圖示可看使用步驟。'},
-vi:{title:'Sơ đồ thoát hiểm',where:'Tôi đang ở',pick:'Tôi đang ở đâu?',full:'Toàn bản đồ',foot:'Sơ đồ minh họa, vị trí thực tế theo hiện trường',
+vi:{title:'Sơ đồ thoát hiểm',where:'Tôi đang ở',pick:'Tôi đang ở đâu?',full:'Toàn bản đồ',foot:'Sơ đồ minh họa, vị trí thực tế theo hiện trường. Phiên bản '+VER,
  g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Nhấn để nhấp nháy, nhấn lần nữa để tắt',zi:'Phóng to',zo:'Thu nhỏ',other:'中文',
  k:{sign:['Lối thoát','vị trí'],ext:['Bình chữa cháy','bình'],hyd:['Họng nước','vị trí'],aid:['Sơ cứu','vị trí']},
  d:{左:'bên trái',右:'bên phải',上:'phía trên',下:'phía dưới'},
@@ -399,10 +399,11 @@ const reset=()=>{stopCam();closeUp=false;setZ(0);lock='';flash('');cancelAnimati
 /* ---- 縮放與操作 ---- */
 let lock='',mute='';
 /* ---- 手機：選好位置後，自動放大到「起點到出口」這一段；路線太長時改為跟著人物移動 ---- */
-const phone=matchMedia('(max-width:599px),(max-height:520px)');let closeUp=false,follow=false,za=0,cam=[0,0];
+/* 手機、平板（觸控裝置），以及寬度 900 以下的視窗都會放大 */
+const phone=matchMedia('(max-width:899px),(max-height:520px),(pointer:coarse)');let closeUp=false,follow=false,za=0,cam=[0,0];
 const stopCam=()=>{follow=false;cancelAnimationFrame(za)};
-const aim=l=>{const X=l.map(p=>p[0]),Y=l.map(p=>p[1]),a=Math.min(...X)-70,b=Math.max(...X)+70,c=Math.min(...Y)-105,d=Math.max(...Y)+70,z=Math.min(view.clientWidth/(b-a),view.clientHeight/(d-c)),long=z<.55;
- return{z:long?.7:Math.min(1.2,z),long,x:(long?l[0][0]:(a+b)/2)-OX,y:(long?l[0][1]:(c+d)/2)-OY}};
+const aim=l=>{const X=l.map(p=>p[0]),Y=l.map(p=>p[1]),a=Math.min(...X)-70,b=Math.max(...X)+70,c=Math.min(...Y)-105,d=Math.max(...Y)+70,z=Math.min(view.clientWidth/(b-a),view.clientHeight/(d-c)),long=z<.55&&z<fit()*1.6;
+ return{z:long?.7:Math.min(Math.max(1.2,Math.min(2,view.clientWidth/420)),z),long,x:(long?l[0][0]:(a+b)/2)-OX,y:(long?l[0][1]:(c+d)/2)-OY}};
 const focus=l=>{if(!phone.matches)return;stopCam();closeUp=true;view.classList.add('in');setZ(zoom);const g=aim(l),z0=zoom,x0=(view.scrollLeft+view.clientWidth/2)/zoom,y0=(view.scrollTop+Math.min(view.clientHeight,SH*zoom)/2)/zoom;let t0=0;
  const end=()=>{cam=[g.x,g.y];setZ(g.z,g.x,g.y);follow=g.long};if(still.matches)return end();
  const f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/800),e=p<.5?4*p**3:1-((2-2*p)**3)/2;if(p>=1)return end();setZ(z0*(g.z/z0)**e,x0+(g.x-x0)*e,y0+(g.y-y0)*e);za=requestAnimationFrame(f)};za=requestAnimationFrame(f)};
