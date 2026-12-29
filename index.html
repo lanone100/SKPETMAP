@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>製瓶廠消防逃生圖</title>
-<meta name="claude:search" content="製瓶廠 2D 廠區互動圖。點選所在位置即顯示往戶外的參考逃生方向與最近的滅火器、消防栓；點選設備圖示可看位置與使用步驟，選取處有戴安全帽的人物揮手，並沿路線跑向出口。扁平化純色平面圖搭配綠色路線，手機直式、電腦橫式自動切換，可切換中文與越南文，附閃爍文字提醒。">
+<meta name="claude:search" content="製瓶廠 2D 廠區互動圖。點選所在位置即顯示往戶外的參考逃生方向與最近的滅火器、消防栓；點選設備圖示可看位置與使用步驟，選取處有戴安全帽的人物揮手，並沿路線跑向出口。扁平化純色平面圖搭配深藍綠路線，可切換淺色與深色，手機直式、電腦橫式自動切換，可切換中文與越南文，附閃爍文字提醒。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#16191a,#f1f3f2);--mute:light-dark(#5a6164,#b3babb);--line:light-dark(#e1e4e4,#333838);--go:light-dark(#00733f,#5fd394);--red:light-dark(#c8102e,#ff8b98)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#16191a,#f1f3f2);--mute:light-dark(#5a6164,#b3babb);--line:light-dark(#e1e4e4,#333838);--go:light-dark(#13485a,#5fd394);--red:light-dark(#c8102e,#ff8b98)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:clamp(17px,.25vw + 15.5px,19px)/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;-webkit-text-size-adjust:100%}
@@ -40,10 +40,10 @@ details ol{margin-top:0}
 #clear{min-height:48px;margin-top:8px;padding:0;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 footer{padding:8px 16px;color:var(--mute);font-size:14px}
 /* 閃爍文字提醒：每秒 1 次，低於光敏感安全上限 */
-#alert{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 20px;border-radius:10px;background:#00733f;color:#fff;font-size:clamp(20px,.7vw + 17px,28px);line-height:1.3;font-weight:700;text-align:center;box-shadow:0 2px 10px #0004;pointer-events:none}
+#alert{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 20px;border-radius:10px;background:#13485a;color:#fff;font-size:clamp(20px,.7vw + 17px,28px);line-height:1.3;font-weight:700;text-align:center;box-shadow:0 2px 10px #0004;pointer-events:none}
 #alert.eqp{--a:#c8102e;background:#c8102e}
 #alert.go{animation:blink 1s steps(1) 12}
-@keyframes blink{0%,100%{background:var(--a,#00733f);color:#fff}50%{background:#fff;color:var(--a,#00733f)}}
+@keyframes blink{0%,100%{background:var(--a,#13485a);color:#fff}50%{background:#fff;color:var(--a,#13485a)}}
 #stage{position:relative;overflow:hidden;cursor:pointer;margin:0 auto}
 #plan{position:absolute;left:0;top:0;transform-origin:0 0;width:1592px;height:1123px}
 #plan .r,#plan .m,#plan .t{position:absolute;pointer-events:none}
@@ -59,7 +59,7 @@ footer{padding:8px 16px;color:var(--mute);font-size:14px}
 /* 滑鼠移到下方器材按鈕：地圖上同類標示閃爍，其他標示淡化 */
 #marks#marks.hl .mk{opacity:.12}#marks#marks.hl .mk.fl{opacity:1}
 .mk.fl .in>*{transform-box:fill-box;transform-origin:center;animation:fl .9s ease-in-out infinite}
-.mk.fl .hit{fill:#ffd400;fill-opacity:.75;stroke:#c8102e;stroke-width:2.5;animation:halo .9s ease-in-out infinite}.mk.fl.k-sign .hit{stroke:#00733f}
+.mk.fl .hit{fill:#ffd400;fill-opacity:.75;stroke:#c8102e;stroke-width:2.5;animation:halo .9s ease-in-out infinite}.mk.fl.k-sign .hit{stroke:#13485a}
 /* 人物經過時，沿途的滅火器、消防栓、急救設備閃爍；經過後保持清楚顯示 */
 #marks#marks .mk.seen{opacity:1}
 .mk.near .in>*{transform-box:fill-box;transform-origin:center;animation:fl .55s ease-in-out infinite}
@@ -68,7 +68,7 @@ footer{padding:8px 16px;color:var(--mute);font-size:14px}
 @keyframes halo{0%,100%{transform:scale(.7);opacity:0}50%{transform:scale(1.5);opacity:1}}
 .rip{transform-box:fill-box;transform-origin:center;opacity:0;animation:rip 2.2s ease-out infinite}.rip.b{animation-delay:1.1s}
 @keyframes rip{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}
-#zone{mix-blend-mode:multiply}#zone rect{fill:#8fd6b0;animation:zone 1.4s ease-in-out infinite}
+#zone{mix-blend-mode:multiply}#zone rect{fill:#7cc4d6;animation:zone 1.4s ease-in-out infinite}
 @keyframes zone{0%,100%{opacity:.25}50%{opacity:.6}}
 #man{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
 #info.in>*{animation:in .3s ease-out both}@keyframes in{from{opacity:.15}}
@@ -86,34 +86,34 @@ header{padding:0 12px}h1{font-size:18px}footer{display:none}.pick{padding:0 14px
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rip{opacity:.35}.rip.b{opacity:0}}
 /* ===== Flat Design：純色色塊、無陰影、無漸層、無外框 ===== */
 :root{--soft:light-dark(#eef2f5,#1f2a33);--bg:light-dark(#ffffff,#141c22);--ink:light-dark(#1f2d3a,#f2f5f7);--mute:light-dark(#52626f,#b5c1ca);--line:light-dark(#dfe6eb,#2b3842)}
-header{background:#00733f;color:#fff;border:0}header .tool{color:#fff}#lang{background:#fff;color:#00733f;border-radius:6px;min-height:40px}
+header{background:#13485a;color:#fff;border:0}header .tool{color:#fff}#lang{background:#fff;color:#13485a;border-radius:6px;min-height:40px}
 @media(hover:hover){#lang:hover{background:#ffd43b;color:#1f2d3a}}
 .pick{background:var(--soft);border:0!important}select{background:var(--soft)}
-#view{background:#edf1f4}
+#view{background:#edf1f4;display:grid;align-content:safe center} /* 地圖在框內上下左右置中 */
 .r{color:#1f2d3a}.m{background:#2c4a66;color:#fff;border-radius:3px}.t{color:#3f4f5b}
 #man{filter:none}
-.zoom{box-shadow:none;background:#1f2d3a;border-radius:6px;overflow:hidden}.zoom button{color:#fff}@media(hover:hover){.zoom button:hover{background:#00733f}}
+.zoom{box-shadow:none;background:#1f2d3a;border-radius:6px;overflow:hidden}.zoom button{color:#fff}@media(hover:hover){.zoom button:hover{background:#13485a}}
 #alert{box-shadow:none;border-radius:6px}
-@keyframes blink{0%,100%{background:var(--a,#00733f);color:#fff}50%{background:#ffd43b;color:#1f2d3a}}
-.big{background:#00733f;color:#fff;padding:12px 16px;border-radius:6px;margin-top:8px!important}.big.eqb{background:#c8102e}
+@keyframes blink{0%,100%{background:var(--a,#13485a);color:#fff}50%{background:#ffd43b;color:#1f2d3a}}
+.big{background:#13485a;color:#fff;padding:12px 16px;border-radius:6px;margin-top:8px!important}.big.eqb{background:#c8102e}
 aside li{border:0;padding:0;margin-top:8px;align-items:center;background:var(--soft);border-radius:6px;overflow:hidden}
 aside li>b{align-self:stretch;width:46px;min-height:46px;display:grid;place-items:center;background:#2c4a66;color:#fff}aside li>span:not(.sr){padding:9px 12px 9px 0}
-aside li:last-child>b.go{background:#00733f}
+aside li:last-child>b.go{background:var(--route);color:var(--chev)}
 details{border:0}summary{background:var(--soft);border-radius:6px;padding:0 16px}details ol{margin-top:0}
 #clear{background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;padding:0 18px;border-radius:6px;margin-top:12px}
-.chips{border:0}.chip{color:#fff;font-weight:700}.chip[data-k=sign]{background:#00733f}.chip[data-k=ext]{background:#c8102e}.chip[data-k=hyd]{background:#a30d25}.chip[data-k=aid]{background:#2c4a66}
+.chips{border:0}.chip{color:#fff;font-weight:700}.chip[data-k=sign]{background:#13485a}.chip[data-k=ext]{background:#c8102e}.chip[data-k=hyd]{background:#a30d25}.chip[data-k=aid]{background:#2c4a66}
 .chip.act{box-shadow:inset 0 -6px #ffd43b}.chip[aria-pressed=true]{box-shadow:inset 0 0 0 5px #ffd43b}
 footer{background:var(--soft);border:0!important}
-#zone rect{fill:#7fd3a6}
+#zone rect{fill:#7cc4d6}
 /* 提醒文字併入標題列；縮放鈕：橫式在標題列、直式在選單旁，都不佔地圖空間 */
 .mapcol{display:flex;flex-direction:column}
 header{min-height:62px;position:sticky;top:0;z-index:5}#view{scroll-margin-top:62px}h1{white-space:nowrap}
-#alert{position:static;transform:none;flex:1;width:auto;max-width:none;margin:0 6px;padding:6px 14px;border-radius:6px;background:#fff;color:#00733f;line-height:1.2}
+#alert{position:static;transform:none;flex:1;width:auto;max-width:none;margin:0 6px;padding:6px 14px;border-radius:6px;background:#fff;color:#13485a;line-height:1.2}
 #alert.eqp{background:#c8102e;color:#fff}#alert.idle{display:none}
-@keyframes blink{0%,100%{background:var(--a,#fff);color:var(--f,#00733f)}50%{background:#ffd43b;color:#1f2d3a}}#alert.eqp{--f:#fff}
+@keyframes blink{0%,100%{background:var(--a,#fff);color:var(--f,#13485a)}50%{background:#ffd43b;color:#1f2d3a}}#alert.eqp{--f:#fff}
 .zoom{position:static;flex:none;padding:0;background:none}.pick{display:flex;align-items:center;padding-right:6px}.pick .zoom button{color:var(--ink)}
 header .zoom{border-right:1px solid #ffffff59;border-radius:0;margin-right:2px;padding-right:2px}
-@media(hover:hover){header .zoom button:hover{background:#005c32}.pick .zoom button:hover{background:var(--line)}}
+@media(hover:hover){header .zoom button:hover{background:#0c3646}.pick .zoom button:hover{background:var(--line)}}
 @media(min-width:900px){header h1{flex:none}header:has(.idle) h1{flex:1}#alert{max-width:760px;margin:0 auto}}
 @media(max-width:899px){header.on h1{display:none}#alert{font-size:20px;margin:0 6px 0 0;padding:6px 8px}}
 @media(max-width:380px){#alert{font-size:18.5px}}
@@ -126,11 +126,29 @@ header .zoom{border-right:1px solid #ffffff59;border-radius:0;margin-right:2px;p
 .mini .mk.fl.k-ext:not(.near):not(.on) .in{transform:scale(1.15)}.mini .mk.fl.k-ext .hit{r:12px}
 .k{transform:scale(var(--k,1))}.w{stroke-width:calc(var(--s)*var(--k,1))}
 .mini .s{display:none!important}.mini .r{transform:scale(1.4)}.mini .m{transform:scale(1.15)}html[lang=vi] .mini .r{transform:scale(1.25)}.mini .t{transform:scale(1.5)}
+
+/* ===== 淺色／深色模式（右上角切換，會記住選擇） ===== */
+:root,:root[data-theme]{color-scheme:light;--route:#0f7490;--chev:#ffffff}
+:root[data-mode=dark][data-mode]{color-scheme:dark;--route:#5fdcec;--chev:#062732;--bg:#062732;--soft:#0f3d4d;--line:#1f6075;--ink:#f2fafb;--mute:#b9d5dc;--go:#5fdcec;--red:#ffa08f}
+#mode .moon,[data-mode=dark] #mode .sun{display:none}[data-mode=dark] #mode .moon{display:block}#mode .sun{display:block}[data-mode=dark] #mode .sun{display:none}
+@media(hover:hover){#mode:hover{background:#0c3646}}
+[data-mode=dark] #view{background:#062732}
+[data-mode=dark] #plan>svg:first-child path[fill="#ffffff"]{fill:#13485a}[data-mode=dark] #plan>svg:first-child path[fill="#e6f1fb"]{fill:#1f6075}[data-mode=dark] #plan>svg:first-child path[fill="#fff7df"]{fill:#0d3644}
+[data-mode=dark] #plan>svg:first-child path[stroke="#2c3e50"],[data-mode=dark] #plan>svg:first-child path[stroke="#7c8b97"]{stroke:#d5eaf0}[data-mode=dark] #plan>svg:first-child path[stroke="#ffffff"]{stroke:#062732}
+[data-mode=dark] .r{color:#f2fafb}[data-mode=dark] .m{background:#062732}[data-mode=dark] .t{color:#9cc3ce}
+[data-mode=dark] #zone{mix-blend-mode:normal}[data-mode=dark] #man{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+[data-mode=dark] #marks.dim .mk:not(.on):not(.k-sign){opacity:.42}
+[data-mode=dark] .big:not(.eqb){background:#1f6075}[data-mode=dark] aside li>b:not(.go){background:#1f6075}
+/* ===== 手機字體加大 ===== */
+@media(max-width:599px){body{font-size:18px}.chip{font-size:15px;padding:8px 2px}.mute{font-size:16px}footer{font-size:15px}#lang{font-size:16px;padding:0 8px}h1{font-size:20px}}
+.near .r{font-weight:700;transform:scale(1.25)}.near .r.s{transform:scale(1.12)}.near .m{transform:scale(1.14)}html[lang=vi] .near .r{transform:scale(1.12)}
+@media(max-width:899px){.mini .r{transform:scale(1.5);font-weight:700}.mini .m{transform:scale(1.18)}html[lang=vi] .mini .r{transform:scale(1.3)}}
 </style>
 </head>
 <body>
 <header><h1 data-t="title">製瓶廠消防逃生圖</h1>
 <div id="alert" aria-hidden="true"></div><div class="zoom"><button id="zo">－</button><button id="zf" ><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg></button><button id="zi">＋</button></div>
+<button class="tool" id="mode"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sun" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"></path><g class="moon"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"></path></g></svg></button>
 <button class="tool" id="lang">Tiếng Việt</button></header>
 <main>
 <div class="pick"><label class="sr" for="where" data-t="where">我在哪裡</label><select id="where"></select></div>
@@ -258,9 +276,9 @@ const L=[['機台',['husky3','Husky#3',700,416],['husky4','Husky#4',570,420],['h
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 
 /* ---- 中文／越南文 ---- */
-const VER='1222-1505';let lang='zh';try{if(localStorage.getItem('lang')=='vi')lang='vi'}catch(e){}
+const VER='1229-1705';let lang='zh';try{if(localStorage.getItem('lang')=='vi')lang='vi'}catch(e){}
 const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在哪裡？',full:'全圖',foot:'示意圖，實際位置以現場為準　版本 '+VER,
- g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'按一下閃爍提示，再按一下關閉',zi:'放大',zo:'縮小',other:'Tiếng Việt',
+ g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'按一下閃爍提示，再按一下關閉',zi:'放大',zo:'縮小',light:'切換為淺色',dark:'切換為深色',other:'Tiếng Việt',
  k:{sign:['緊急出口','處'],ext:['滅火器','支'],hyd:['消防栓','處'],aid:['急救設備','處']},
  d:{左:'左方',右:'右方',上:'上方',下:'下方'},
  enter:(d,z)=>`往圖面${d}，進入「${z}」`,leave:(d,n,s)=>`往圖面${d}，由「${n}」到戶外（${s}）`,first:d=>`往圖面${d}走`,exit:'出口：',
@@ -269,7 +287,7 @@ const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在
  outT:'這個位置在廠房外或開放空間',outA:'請遠離建築物',outP:'請遠離建築物，依廠內規定前往集合點。',noT:'原圖沒有畫出這個空間通往戶外的門，無法顯示方向。請依現場的緊急出口標示行動。',noA:'請依現場緊急出口標示行動',
  homeT:'點一下您的位置',homeP:'看逃生方向與最近的器材。點圖示可看使用步驟。'},
 vi:{title:'Sơ đồ thoát hiểm',where:'Tôi đang ở',pick:'Tôi đang ở đâu?',full:'Toàn bản đồ',foot:'Sơ đồ minh họa, vị trí thực tế theo hiện trường. Phiên bản '+VER,
- g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Nhấn để nhấp nháy, nhấn lần nữa để tắt',zi:'Phóng to',zo:'Thu nhỏ',other:'中文',
+ g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Nhấn để nhấp nháy, nhấn lần nữa để tắt',zi:'Phóng to',zo:'Thu nhỏ',light:'Chuyển sang nền sáng',dark:'Chuyển sang nền tối',other:'中文',
  k:{sign:['Lối thoát','vị trí'],ext:['Bình chữa cháy','bình'],hyd:['Họng nước','vị trí'],aid:['Sơ cứu','vị trí']},
  d:{左:'bên trái',右:'bên phải',上:'phía trên',下:'phía dưới'},
  enter:(d,z)=>`Đi về ${d} bản đồ, vào “${z}”`,leave:(d,n,s)=>`Đi về ${d} bản đồ, ra ngoài qua “${n}” (${s})`,first:d=>`Đi về ${d} bản đồ`,exit:'Cửa ra: ',
@@ -344,10 +362,10 @@ let again=null;
 const home=()=>{again=home;say('');$('marks').classList.remove('dim');$('info').innerHTML=`<h2 class="b">${u().homeT}</h2><p>${u().homeP}</p>${call()}`};
 const mark=a=>document.querySelectorAll('.mk').forEach(g=>g.classList.toggle('on',a.includes(+g.dataset.i)));
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-const draw=(l,c,alt)=>{const d='M'+l.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');let a='',acc=0,next=26;for(let k=1;k<l.length;k++){const[x,y]=l[k-1],[u,v]=l[k],n=Math.hypot(u-x,v-y),t=Math.atan2(v-y,u-x)*57.2958;while(still.matches&&next<acc+n){const f=(next-acc)/n;a+=`<path transform="translate(${x+(u-x)*f} ${y+(v-y)*f}) rotate(${t})" d="M-3 -3.4L2.5 0L-3 3.4" fill="none" stroke="#fff" stroke-width="2"></path>`;next+=42}acc+=n}
- if(!still.matches&&!alt){const n=Math.max(2,Math.round(acc/(42*Math.max(1,Math.min(2.2,.56/zoom))))),T=acc/75;for(let k=0;k<n;k++)a+=`<g><path class="k" d="M-3 -3.4L2.5 0L-3 3.4" fill="none" stroke="#fff" stroke-width="2"></path><animateMotion dur="${T.toFixed(2)}s" begin="${(-k*T/n).toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"></animateMotion></g>`}
+const draw=(l,c,alt)=>{const d='M'+l.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');let a='',acc=0,next=26;for(let k=1;k<l.length;k++){const[x,y]=l[k-1],[u,v]=l[k],n=Math.hypot(u-x,v-y),t=Math.atan2(v-y,u-x)*57.2958;while(still.matches&&next<acc+n){const f=(next-acc)/n;a+=`<path transform="translate(${x+(u-x)*f} ${y+(v-y)*f}) rotate(${t})" d="M-3 -3.4L2.5 0L-3 3.4" fill="none" style="stroke:var(--chev)" stroke-width="2"></path>`;next+=42}acc+=n}
+ if(!still.matches&&!alt){const n=Math.max(2,Math.round(acc/(42*Math.max(1,Math.min(2.2,.56/zoom))))),T=acc/75;for(let k=0;k<n;k++)a+=`<g><path class="k" d="M-3 -3.4L2.5 0L-3 3.4" fill="none" style="stroke:var(--chev)" stroke-width="2"></path><animateMotion dur="${T.toFixed(2)}s" begin="${(-k*T/n).toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"></animateMotion></g>`}
  const e=l[l.length-1],q=l[l.length-2],t=Math.atan2(e[1]-q[1],e[0]-q[0])*57.2958;
- return`<path d="${d}" fill="none" stroke="#fff" class="w" style="--s:${alt?6:12}px" stroke-linejoin="round"></path><path d="${d}" fill="none" stroke="${c}" class="w" style="--s:${alt?3:8}px" stroke-linejoin="round" ${alt?'stroke-dasharray="9 7"':''}></path>${alt?'':a}<g transform="translate(${e[0]} ${e[1]}) rotate(${t})"><path class="k" d="M-3 -10L15 0L-3 10z" fill="${c}" stroke="#fff" stroke-width="2"></path></g>`};
+ return`<path d="${d}" fill="none" stroke="#fff" class="w" style="--s:${alt?6:12}px" stroke-linejoin="round"></path><path d="${d}" fill="none" class="w" style="--s:${alt?3:8}px;stroke:${c}" stroke-linejoin="round" ${alt?'stroke-dasharray="9 7"':''}></path>${alt?'':a}<g transform="translate(${e[0]} ${e[1]}) rotate(${t})"><path class="k" d="M-3 -10L15 0L-3 10z" style="fill:${c}" stroke="#fff" stroke-width="2"></path></g>`};
 /* ---- 人物：戴安全帽的員工，先揮手，再沿綠色路線跑到出口，重複播放 ---- */
 const limb=(id,x,y,k,f,c,c2,w)=>`<g id="${id}"><path d="M${x} ${y}V${k}" stroke="${c}" stroke-width="${w}"></path><g id="${id}2"><path d="M${x} ${k}V${f}" stroke="${c2}" stroke-width="${w}"></path>${w>5?`<path d="M${x} ${f}h5" stroke="#20262b" stroke-width="5.5"></path>`:`<circle cx="${x}" cy="${f+1}" r="2.8" fill="#f0b68c" stroke="none"></circle>`}</g></g>`;
 const MAN=`<g id="body" fill="none" stroke-linecap="round" stroke-linejoin="round">${limb('ab',0,-36,-28,-20,'#174f80','#174f80',4.6)}${limb('lb',0,-20,-11,-2.5,'#1c3047','#1c3047',6)}${limb('lf',0,-20,-11,-2.5,'#28456a','#28456a',6)}<path d="M0 -35V-22" stroke="#ff7a00" stroke-width="13"></path><path d="M-6 -28H6" stroke="#fff27a" stroke-width="3" stroke-linecap="butt"></path><circle cx="1" cy="-48" r="7.6" fill="#f6c39c"></circle><circle cx="5" cy="-48" r="1.2" fill="#20262b"></circle><path d="M3 -44.2q2 1.4 4 .2" stroke="#8a3b1e" stroke-width="1.3"></path><path d="M-7.6 -49.5a8.6 8.6 0 0 1 17.2 0h3.4" fill="#ffd400" stroke="#d9a900" stroke-width="1.4"></path>${limb('af',0,-36,-28,-20,'#1f6cab','#1f6cab',4.6)}</g>`;
@@ -375,9 +393,9 @@ function act(l){
 function locate(x,y,name){
  again=()=>locate(x,y,name);stopCam();closeUp=false;setZ(0);
  const c0=ci(x,y),area=x>1194&&x<1276&&y<301;
- const rip=c=>`<circle class="rip ${c}" r="${zoom<.5?40:58}" fill="#00733f22" stroke="#00733f" stroke-width="3"></circle>`,zz=area?null:zoneOf(x,y);
+ const rip=c=>`<circle class="rip ${c}" r="${zoom<.5?40:58}" style="fill:var(--route);fill-opacity:.13;stroke:var(--route)" stroke-width="3"></circle>`,zz=area?null:zoneOf(x,y);
  $('zone').innerHTML=zz?zz.slice(2).map(q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]-q[0]}" height="${q[3]-q[1]}"></rect>`).join(''):'';
- $('me').innerHTML=`<g pointer-events="none"><g transform="translate(${x} ${y})"><g class="k">${rip('')}${rip('b')}<circle r="6" fill="#00733f" stroke="#fff" stroke-width="2"></circle><g transform="translate(0 27)"><path d="M-7 -12L0 -21L7 -12z" fill="#00733f"></path><rect x="-41" y="-13" width="82" height="26" rx="13" fill="#00733f" stroke="#fff" stroke-width="2"></rect><text y="6" font-size="17" fill="#fff">${u().here}</text></g></g></g><g id="man">${MAN}</g></g>`;act([[x,y]]);
+ $('me').innerHTML=`<g pointer-events="none"><g transform="translate(${x} ${y})"><g class="k">${rip('')}${rip('b')}<circle r="6" style="fill:var(--route)" stroke="#fff" stroke-width="2"></circle><g transform="translate(0 27)"><path d="M-7 -12L0 -21L7 -12z" style="fill:var(--route)"></path><rect x="-41" y="-13" width="82" height="26" rx="13" style="fill:var(--route)" stroke="#fff" stroke-width="2"></rect><text y="6" font-size="17" style="fill:var(--chev)">${u().here}</text></g></g></g><g id="man">${MAN}</g></g>`;act([[x,y]]);
  $('routes').innerHTML='';mark([]);
   if(!zoneOf(x,y)||area||(out[c0]&&!name)){say(u().outA);$('info').innerHTML=`<h2 class="b">${u().outT}</h2><p>${u().outP}</p>${ASSEMBLY?`<p>${u().asm}<b>${esc(ASSEMBLY)}</b></p>`:''}${call()}${btn()}`;return}
  const z=zoneOf(x,y),F=field(snapIn(x,y)),ex=EXITS.filter(e=>e.use&&F.D[e.c]<1e14).sort((a,b)=>F.D[a.c]-F.D[b.c]);
@@ -387,7 +405,7 @@ function locate(x,y,name){
  const title=`<h2>${u().at}${esc(T(name||z[0]))}</h2>`;
  if(!ex.length){focus([[x,y]]);say(u().noA);$('info').innerHTML=title+`<p class="red">${u().noT}</p>`+eq+call()+btn();return}
  const a=ex[0],b=ex.find(e=>e!==a&&Math.hypot(e.x-a.x,e.y-a.y)>110),A=trace(F,a.c),B=b&&trace(F,b.c);
- $('marks').classList.add('dim');$('routes').innerHTML=(B?`<g id="alt" class="hide">${draw(B.line,'#16191a',1)}</g>`:'')+draw(A.line,'#00733f');focus(A.line);act(A.line);
+ $('marks').classList.add('dim');$('routes').innerHTML=(B?`<g id="alt" class="hide">${draw(B.line,'var(--ink)',1)}</g>`:'')+draw(A.line,'var(--route)');focus(A.line);act(A.line);
  const sg=e=>e.sign?u().yes:u().no,sA=steps(A.raw,a),way=sA.w,go1=u().first(u().d[way]);
  say(`${AR[way]} ${go1}`);
  $('info').innerHTML=title+`<p class="big">${go1}</p>${li(sA)}<p class="mute">${APPROVED?'':u().ref}${lang=='vi'?' ':''}${sg(a)}</p>${ASSEMBLY?`<p>${u().asm}<b>${esc(ASSEMBLY)}</b></p>`:''}`+eq+call()+(B?`<details><summary>${u().alt}</summary>${li(steps(B.raw,b))}<p class="mute">${sg(b)}</p></details>`:`<p class="red">${u().one}</p>`)+btn();const dt=$('info').querySelector('details');if(dt)dt.ontoggle=()=>$('alt').classList.toggle('hide',!dt.open)}
@@ -410,11 +428,11 @@ const focus=l=>{if(!phone.matches)return;stopCam();closeUp=true;view.classList.a
 const track=(x,y)=>{if(!follow)return;cam[0]+=(x-OX-cam[0])*.14;cam[1]+=(y-OY-cam[1])*.14;view.scrollLeft=cam[0]*zoom-view.clientWidth/2;view.scrollTop=cam[1]*zoom-view.clientHeight/2};
 let zoom=1;const OX=40,OY=196,SW=1512,SH=864,view=$('view');
 const fit=()=>Math.min(view.clientWidth/SW,view.clientHeight/SH);
-const setZ=(z,ax,ay)=>{const px=ax??(view.scrollLeft+view.clientWidth/2)/zoom,py=ay??(view.scrollTop+view.clientHeight/2)/zoom;
+const setZ=(z,ax,ay)=>{const px=ax??(SW*zoom<=view.clientWidth+1?SW/2:(view.scrollLeft+view.clientWidth/2)/zoom),py=ay??(SH*zoom<=view.clientHeight+1?SH/2:(view.scrollTop+view.clientHeight/2)/zoom);
  view.classList.toggle('in',closeUp||z>fit()*1.04);const f=fit();zoom=Math.max(f,Math.min(2.6,z));
  $('stage').style.width=SW*zoom+'px';$('stage').style.height=SH*zoom+'px';
  /* 畫面越小，路線、人物與重點器材就相對放大 */
- const p=$('plan');p.style.setProperty('--k',Math.max(1,Math.min(2.2,.56/zoom)).toFixed(2));p.style.setProperty('--m',zoom<.5?1.3:1);p.classList.toggle('mini',zoom<.5);
+ const p=$('plan');p.style.setProperty('--k',Math.max(1,Math.min(2.2,.56/zoom)).toFixed(2));p.style.setProperty('--m',zoom<.5?1.3:1);p.classList.toggle('mini',zoom<.5);p.classList.toggle('near',phone.matches&&zoom>=.5&&zoom<.95);
  p.style.transform=`scale(${zoom}) translate(${-OX}px,${-OY}px)`;view.scrollLeft=px*zoom-view.clientWidth/2;view.scrollTop=py*zoom-view.clientHeight/2};
 const go=id=>{const l=locs.find(l=>l[0]==id);if(!l)return;$('where').value=id;locate(l[2],l[3],l[1])};
 $('zi').onclick=()=>{stopCam();setZ(Math.max(zoom*1.4,zoom<.45?.62:0))};$('zo').onclick=()=>{stopCam();closeUp=false;setZ(zoom/1.35)};$('zf').onclick=()=>{stopCam();closeUp=false;setZ(0)};
@@ -440,15 +458,19 @@ function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
  $('lang').textContent=x.other;$('lang').lang=l=='vi'?'zh-Hant':'vi';
  view.setAttribute('aria-label',x.map);$('chips').setAttribute('aria-label',x.filter);$('zi').setAttribute('aria-label',x.zi);$('zo').setAttribute('aria-label',x.zo);$('zf').setAttribute('aria-label',x.full);
  for(const b of labels){const m=l=='vi'&&ML[b.zh];b.e.textContent=m?m[0]:b.zh;b.d.style.fontSize=m?m[1]+'px':b.fs}
+ if(document.documentElement.dataset.mode)setTimeout(()=>setMode(document.documentElement.dataset.mode));
  $('where').innerHTML=`<option value="">${x.pick}</option>`+L.map(([,...a],i)=>`<optgroup label="${x.g[i]}">${a.map(q=>`<option value="${q[0]}">${esc(T(q[1]))}</option>`).join('')}</optgroup>`).join('');$('where').value=w;
  $('chips').innerHTML=Object.keys(K).map(k=>`<button class="chip" data-k="${k}" aria-label="${x.k[k][0]} ${cnt[k]} ${x.k[k][1]}" aria-pressed="${k==lock}"><svg width="28" height="28" viewBox="-13 -13 26 26" font-weight="700" text-anchor="middle" aria-hidden="true">${ic[k](1)}</svg><span>${x.k[k][0]} ${cnt[k]}</span></button>`).join('');
  document.querySelectorAll('.mk').forEach(g=>{const m=items[g.dataset.i];g.setAttribute('aria-label',`${x.k[m.k][0]}${m.k=='ext'?' '+m.n+' '+x.k.ext[1]:''}，${T(m.w)}`)});
  flash(lock);(again||home)();if(w)$('where').value=w}
+const setMode=m=>{document.documentElement.dataset.mode=m;try{localStorage.setItem('mode',m)}catch(e){}const s=u()[m=='dark'?'light':'dark'];$('mode').setAttribute('aria-label',s);$('mode').title=s};
+$('mode').onclick=()=>setMode(document.documentElement.dataset.mode=='dark'?'light':'dark');
 $('lang').onclick=()=>setLang(lang=='vi'?'zh':'vi');
 const row=matchMedia('(min-width:900px),(orientation:landscape) and (min-width:600px)'),zb=document.querySelector('.zoom');
-const put=()=>{if(row.matches)$('lang').before(zb);else document.querySelector('.pick').append(zb)};row.addEventListener('change',put);put();
+const put=()=>{if(row.matches)$('mode').before(zb);else document.querySelector('.pick').append(zb)};row.addEventListener('change',put);put();
 const lay=()=>{stopCam();closeUp=false;setZ(0)};
-setLang(lang);lay();
+let md='light';try{if(localStorage.getItem('mode')=='dark')md='dark'}catch(e){}
+setLang(lang);setMode(md);lay();
 /* 旋轉螢幕或改變視窗大小時重新計算 */
 let vw=view.clientWidth;const ro=new ResizeObserver(()=>{if(Math.abs(view.clientWidth-vw)<2)return;vw=view.clientWidth;lay();if($('man')&&again)again()});ro.observe(view);
 const h=()=>go(location.hash.slice(1));addEventListener('hashchange',h);h();
