@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>製瓶廠消防逃生圖</title>
-<meta name="claude:search" content="製瓶廠 2D 廠區互動圖。點選所在位置即顯示往戶外的參考逃生方向與最近的滅火器、消防栓；點選設備圖示可看位置與使用步驟，選取處有戴安全帽的人物揮手，並沿路線跑向出口。扁平化純色平面圖搭配綠色路線，可切換淺色與深色，手機直式、電腦橫式自動切換，可切換中文與越南文，附閃爍文字提醒。">
+<meta name="claude:search" content="製瓶廠 2D 廠區互動圖。點選所在位置即顯示往戶外的參考逃生方向與最近的滅火器、消防栓；點選設備圖示可看位置與使用步驟，選取處有戴安全帽的人物揮手，並沿路線跑向出口。扁平化純色平面圖搭配綠色路線，可切換淺色與深色，手機直式、電腦橫式自動切換，可切換中文、英文與越南文，附閃爍文字提醒。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#16191a,#f1f3f2);--mute:light-dark(#5a6164,#b3babb);--line:light-dark(#e1e4e4,#333838);--go:light-dark(#00733f,#5fd394);--red:light-dark(#c8102e,#ff8b98)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:clamp(17px,.25vw + 15.5px,19px)/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;-webkit-text-size-adjust:100%}
-:lang(vi) body,html[lang=vi] body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Microsoft JhengHei",sans-serif}
+html[lang=ja] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+html[lang=vi] body,html[lang=en] body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Microsoft JhengHei",sans-serif}
 h1,h2,h3,p,ol,ul{margin:0}
 button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #f2a900;outline-offset:2px}
@@ -125,7 +126,7 @@ header .zoom{border-right:1px solid #ffffff59;border-radius:0;margin-right:2px;p
 /* 滅火器數量多，手機上閃爍時縮小，避免疊在一起 */
 .mini .mk.fl.k-ext:not(.near):not(.on) .in{transform:scale(1.15)}.mini .mk.fl.k-ext .hit{r:12px}
 .k{transform:scale(var(--k,1))}.w{stroke-width:calc(var(--s)*var(--k,1))}
-.mini .s{display:none!important}.mini .r{transform:scale(1.4)}.mini .m{transform:scale(1.15)}html[lang=vi] .mini .r{transform:scale(1.25)}.mini .t{transform:scale(1.5)}
+.mini .s{display:none!important}.mini .r{transform:scale(1.4)}.mini .m{transform:scale(1.15)}html:not([lang=zh-Hant]) .mini .r{transform:scale(1.25)}.mini .t{transform:scale(1.5)}
 
 /* ===== 淺色／深色模式（右上角切換，會記住選擇；地圖顏色兩種模式都相同，確保清楚） ===== */
 :root,:root[data-theme]{color-scheme:light;--route:#00733f;--chev:#ffffff}
@@ -134,15 +135,18 @@ header .zoom{border-right:1px solid #ffffff59;border-radius:0;margin-right:2px;p
 @media(hover:hover){#mode:hover{background:#005c32}}
 /* ===== 手機字體加大 ===== */
 @media(max-width:599px){body{font-size:18px}.chip{font-size:15px;padding:8px 2px}.mute{font-size:16px}footer{font-size:15px}#lang{font-size:16px;padding:0 8px}h1{font-size:20px}}
-.near .r{font-weight:700;transform:scale(1.25)}.near .r.s{transform:scale(1.12)}.near .m{transform:scale(1.14)}html[lang=vi] .near .r{transform:scale(1.12)}
-@media(max-width:899px){.mini .r{transform:scale(1.5);font-weight:700}.mini .m{transform:scale(1.18)}html[lang=vi] .mini .r{transform:scale(1.3)}}
+.near .r{font-weight:700;transform:scale(1.25)}.near .r.s{transform:scale(1.12)}.near .m{transform:scale(1.14)}html:not([lang=zh-Hant]) .near .r{transform:scale(1.12)}
+@media(max-width:899px){.mini .r{transform:scale(1.5);font-weight:700}.mini .m{transform:scale(1.18)}html:not([lang=zh-Hant]) .mini .r{transform:scale(1.3)}}
+/* 語言選單 */
+#lang{flex:none;width:auto;height:42px;min-height:0;padding:0 6px 0 10px;border:0;border-radius:6px;background:#fff;color:#00733f;font-size:16px;font-weight:700;cursor:pointer;color-scheme:light}
+@media(max-width:599px){#lang{padding:0 2px 0 6px;max-width:112px}}
 </style>
 </head>
 <body>
 <header><h1 data-t="title">製瓶廠消防逃生圖</h1>
 <div id="alert" aria-hidden="true"></div><div class="zoom"><button id="zo">－</button><button id="zf" ><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg></button><button id="zi">＋</button></div>
 <button class="tool" id="mode"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sun" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"></path><g class="moon"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"></path></g></svg></button>
-<button class="tool" id="lang">Tiếng Việt</button></header>
+<select id="lang"><option value="zh" lang="zh-Hant">中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="vi" lang="vi">Tiếng Việt</option></select></header>
 <main>
 <div class="pick"><label class="sr" for="where" data-t="where">我在哪裡</label><select id="where"></select></div>
 <div class="chips" id="chips" role="group"></div>
@@ -268,10 +272,10 @@ const L=[['機台',['husky3','Husky#3',700,416],['husky4','Husky#4',570,420],['h
 ['區域與辦公空間',['warehouse6','6號倉庫',330,790],['dock','碼頭',73,860],['preform','瓶胚暫存區',363,470],['zone3d','3D線材區',750,1003],['packing','包裝區',1160,607],['crush','粉碎區',1056,675],['crushroom','粉碎室',1503,410],['suction','抽料區',1355,410],['ppsuction','PP抽料區',1216,660],['qc','品管室',1216,430],['office1','辦公室（上）',1332,540],['office2','辦公室（下）',1313,690],['mold1','模具&文件室',1410,310],['mold2','模具室（變電室旁）',1446,545],['mold3','模具室（右下）',1486,685],['guard','保全室',1503,560],['duty','值班室',1135,480],['meeting','會議室',1130,518],['toilet','廁所',1150,400],['shoes1','換鞋室（中央）',800,518],['shoes2','換鞋室（右側）',1160,578],['locker1','更衣室（品管室旁）',1216,500],['locker2','更衣室（模具室旁）',1446,606],['pump','真空PUMP室',733,312],['air1','空壓機區（上方）',978,312],['air2','空壓機區（下方）',240,1003],['power','變電室',1408,550]]];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 
-/* ---- 中文／越南文 ---- */
-const VER='1229-1715';let lang='zh';try{if(localStorage.getItem('lang')=='vi')lang='vi'}catch(e){}
+/* ---- 中文／英文／越南文 ---- */
+const VER='1230-1445';let lang='zh';try{const l=localStorage.getItem('lang');if(['vi','en','ja'].includes(l))lang=l}catch(e){}
 const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在哪裡？',full:'全圖',foot:'示意圖，實際位置以現場為準　版本 '+VER,
- g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'按一下閃爍提示，再按一下關閉',zi:'放大',zo:'縮小',light:'切換為淺色',dark:'切換為深色',other:'Tiếng Việt',
+ g:['機台','區域與辦公空間'],here:'我在這裡',map:'廠區平面圖，可捲動',filter:'按一下閃爍提示，再按一下關閉',zi:'放大',zo:'縮小',light:'切換為淺色',dark:'切換為深色',lang:'語言',
  k:{sign:['緊急出口','處'],ext:['滅火器','支'],hyd:['消防栓','處'],aid:['急救設備','處']},
  d:{左:'左方',右:'右方',上:'上方',下:'下方'},
  enter:(d,z)=>`往圖面${d}，進入「${z}」`,leave:(d,n,s)=>`往圖面${d}，由「${n}」到戶外（${s}）`,first:d=>`往圖面${d}走`,exit:'出口：',
@@ -279,8 +283,26 @@ const UI={zh:{title:'製瓶廠消防逃生圖',where:'我在哪裡',pick:'我在
  near:'最近',call:'通報',c119:'火警、重傷，通知警衛室撥 <b class="red">1119</b>',tel:'，廠內緊急電話 ',end:'',asm:'集合點：',clear:'重新選擇',loc:'',
  outT:'這個位置在廠房外或開放空間',outA:'請遠離建築物',outP:'請遠離建築物，依廠內規定前往集合點。',noT:'原圖沒有畫出這個空間通往戶外的門，無法顯示方向。請依現場的緊急出口標示行動。',noA:'請依現場緊急出口標示行動',
  homeT:'點一下您的位置',homeP:'看逃生方向與最近的器材。點圖示可看使用步驟。'},
+en:{title:'Evacuation Map',where:'Where am I',pick:'Where am I?',full:'Full map',foot:'Schematic only. Follow actual site conditions. Version '+VER,
+ g:['Machines','Areas and offices'],here:'I am here',map:'Plant floor plan, scrollable',filter:'Press to flash on the map, press again to stop',zi:'Zoom in',zo:'Zoom out',light:'Switch to light mode',dark:'Switch to dark mode',lang:'Language',
+ k:{sign:['Exit','locations'],ext:['Extinguisher','units'],hyd:['Hydrant','locations'],aid:['First aid','location']},
+ d:{左:'left',右:'right',上:'top',下:'bottom'},
+ enter:(d,z)=>`Go toward the ${d} of the map, into “${z}”`,leave:(d,n,s)=>`Go toward the ${d} of the map, exit outside through “${n}” (${s})`,first:d=>`Go toward map ${d}`,exit:'Exit: ',
+ at:'You are at: ',yes:'',no:'No emergency exit sign beside this door.',ref:'Reference route, pending safety approval.',alt:'Route blocked? Use another',one:'Only one way outside was found on the plan.',
+ near:'Nearest',call:'Report',c119:'Fire or serious injury: notify the guard room, dial <b class="red">1119</b>',tel:', plant emergency number ',end:'',asm:'Assembly point: ',clear:'Choose again',loc:'',
+ outT:'This spot is outside the building or in an open area',outA:'Move away from the building',outP:'Move away from the building and go to the assembly point according to plant rules.',noT:'The original plan shows no door leading outside from this room, so no direction can be given. Follow the emergency exit signs on site.',noA:'Follow the exit signs on site',
+ homeT:'Tap your location',homeP:'See the way out and the nearest equipment. Tap an icon for how to use it.'},
+ja:{title:'避難経路図',where:'現在地',pick:'現在地はどこ？',full:'全体図',foot:'略図です。実際の位置は現場を優先してください。バージョン '+VER,
+ g:['機械','エリア・事務所'],here:'現在地',map:'工場平面図、スクロールできます',filter:'押すと地図上で点滅、もう一度押すと停止',zi:'拡大',zo:'縮小',light:'ライトモードに切替',dark:'ダークモードに切替',lang:'言語',
+ k:{sign:['非常口','か所'],ext:['消火器','本'],hyd:['消火栓','か所'],aid:['救急用品','か所']},
+ d:{左:'左方向',右:'右方向',上:'上方向',下:'下方向'},
+ enter:(d,z)=>`地図の${d}へ進み、「${z}」に入る`,leave:(d,n,s)=>`地図の${d}へ進み、「${n}」から屋外へ出る（${s}）`,first:d=>`地図の${d}へ`,exit:'出口：',
+ at:'現在地：',yes:'',no:'このドアの横に非常口の表示はありません。',ref:'参考経路です。安全担当の承認待ちです。',alt:'通れないときは別の経路へ',one:'図面上、屋外への経路は1つだけです。',
+ near:'最寄りの',call:'通報',c119:'火災・重傷のときは警備室へ電話 <b class="red">1119</b>',tel:'、工場の緊急電話 ',end:'',asm:'集合場所：',clear:'選び直す',loc:'',
+ outT:'ここは建物の外、または開放された場所です',outA:'建物から離れてください',outP:'建物から離れ、工場の規定に従って集合場所へ移動してください。',noT:'元の図面に、この部屋から屋外へ出るドアが描かれていないため、方向を表示できません。現場の非常口表示に従ってください。',noA:'現場の非常口表示に従ってください',
+ homeT:'現在地をタップ',homeP:'避難方向と最寄りの消防設備を表示します。アイコンをタップすると使い方が見られます。'},
 vi:{title:'Sơ đồ thoát hiểm',where:'Tôi đang ở',pick:'Tôi đang ở đâu?',full:'Toàn bản đồ',foot:'Sơ đồ minh họa, vị trí thực tế theo hiện trường. Phiên bản '+VER,
- g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Nhấn để nhấp nháy, nhấn lần nữa để tắt',zi:'Phóng to',zo:'Thu nhỏ',light:'Chuyển sang nền sáng',dark:'Chuyển sang nền tối',other:'中文',
+ g:['Máy móc','Khu vực và văn phòng'],here:'Tôi ở đây',map:'Sơ đồ nhà xưởng, có thể cuộn',filter:'Nhấn để nhấp nháy, nhấn lần nữa để tắt',zi:'Phóng to',zo:'Thu nhỏ',light:'Chuyển sang nền sáng',dark:'Chuyển sang nền tối',lang:'Ngôn ngữ',
  k:{sign:['Lối thoát','vị trí'],ext:['Bình chữa cháy','bình'],hyd:['Họng nước','vị trí'],aid:['Sơ cứu','vị trí']},
  d:{左:'bên trái',右:'bên phải',上:'phía trên',下:'phía dưới'},
  enter:(d,z)=>`Đi về ${d} bản đồ, vào “${z}”`,leave:(d,n,s)=>`Đi về ${d} bản đồ, ra ngoài qua “${n}” (${s})`,first:d=>`Đi về ${d} bản đồ`,exit:'Cửa ra: ',
@@ -293,9 +315,22 @@ const VI={'隆二路側':'phía đường 隆二路','隆一路側':'phía đư�
 '抽料區上方的門':'cửa phía trên khu hút liệu','右側辦公室下方的門':'cửa phía dưới văn phòng bên phải','BT#1 旁的右側門':'cửa bên phải cạnh BT#1','3D線材區左側通道的門':'cửa lối đi bên trái khu sợi 3D','右側辦公室旁通道的門':'cửa lối đi cạnh văn phòng bên phải','6號倉庫上方的大門':'cửa lớn phía trên kho số 6','真空PUMP室右側的虛線門':'cửa nét đứt bên phải phòng bơm chân không','PP抽料區下方的門':'cửa phía dưới khu hút liệu PP','廁所上方的門':'cửa phía trên nhà vệ sinh','上方空壓機區左側的門':'cửa bên trái khu máy nén khí (phía trên)','上方空壓機區右側的門':'cửa bên phải khu máy nén khí (phía trên)','模具&文件室左側的門':'cửa bên trái phòng khuôn & hồ sơ','模具&文件室右側小間的門':'cửa phòng nhỏ bên phải phòng khuôn & hồ sơ','獨立粉碎間上方的門':'cửa phía trên phòng nghiền riêng',
 '6號倉庫':'Kho số 6','瓶胚暫存區':'Khu tạm trữ phôi chai','PC#1 區':'Khu PC#1','Husky#4 區':'Khu Husky#4','Husky#5 區':'Khu Husky#5','碼頭':'Bến xuất hàng','空壓機區':'Khu máy nén khí','空壓機區（下方）':'Khu máy nén khí (phía dưới)','下方未標名空間':'Khu chưa ghi tên phía dưới','左上小間':'Phòng nhỏ phía trên bên trái','真空PUMP室旁通道':'Lối đi cạnh phòng bơm chân không','真空PUMP室':'Phòng bơm chân không','空壓機區（上方）':'Khu máy nén khí (phía trên)','Husky#3、JW、CM#2 機台區':'Khu máy Husky#3, JW, CM#2','PS#1 區':'Khu PS#1','PS#1 左側小間':'Phòng nhỏ bên trái PS#1','換鞋室':'Phòng thay giày','換鞋室（中央）':'Phòng thay giày (giữa)','雙星成型區':'Khu thành hình 雙星','SBO#4 區':'Khu SBO#4','粉碎區':'Khu nghiền','包裝區':'Khu đóng gói','粉碎區旁小間':'Phòng nhỏ cạnh khu nghiền','ASANO#1 旁小間':'Phòng nhỏ cạnh ASANO#1','ASANO#1 區':'Khu ASANO#1','PP#1 旁小間':'Phòng nhỏ cạnh PP#1','PP#1 區':'Khu PP#1','3D線材區':'Khu sợi 3D','3D線材區左側通道':'Lối đi bên trái khu sợi 3D','CB#1、EB#1 及打包區':'Khu CB#1, EB#1 và đóng kiện','廁所':'Nhà vệ sinh','值班室':'Phòng trực','值班室旁小間':'Phòng nhỏ cạnh phòng trực','會議室':'Phòng họp','會議室旁通道':'Lối đi cạnh phòng họp','換鞋室（右側）':'Phòng thay giày (bên phải)','品管室':'Phòng QC','抽料區':'Khu hút liệu','粉碎室':'Phòng nghiền','模具&文件室':'Phòng khuôn & hồ sơ','模具&文件室右側小間':'Phòng nhỏ bên phải phòng khuôn & hồ sơ','更衣室（品管室旁）':'Phòng thay đồ (cạnh QC)','辦公室（上）':'Văn phòng (trên)','變電室':'Phòng biến điện','模具室（變電室旁）':'Phòng khuôn (cạnh phòng biến điện)','保全室':'Phòng bảo vệ','更衣室（模具室旁）':'Phòng thay đồ (cạnh phòng khuôn)','模具室（右下）':'Phòng khuôn (dưới bên phải)','PP抽料區':'Khu hút liệu PP','辦公室（下）':'Văn phòng (dưới)','辦公室間通道':'Lối đi giữa các văn phòng','獨立粉碎間':'Phòng nghiền riêng','獨立粉碎間下方小間':'Phòng nhỏ dưới phòng nghiền riêng','吸菸區、資源回收區':'Khu hút thuốc, khu tái chế','廠房外':'Ngoài nhà xưởng',
 '雙星成型機':'Máy thành hình 雙星','陸村裁切機（左）':'Máy cắt 陸村 (trái)','陸村裁切機（右）':'Máy cắt 陸村 (phải)','低底床打包機（中央）':'Máy đóng kiện sàn thấp (giữa)','低底床打包機（下方）':'Máy đóng kiện sàn thấp (phía dưới)','膠模機（EB#1 旁）':'Máy màng 膠模機 (cạnh EB#1)','膠模機（下方）':'Máy màng 膠模機 (phía dưới)'};
-/* 地圖上的短標籤：[越南文, 字級] */
+/* 中文名稱 → 英文（可在這裡修改用詞） */
+const EN={'隆二路側':'隆二路 side','隆一路側':'隆一路 side','廠房右側':'right side of the plant',
+'抽料區上方的門':'top door of the material suction area','右側辦公室下方的門':'bottom door of the right-hand office','BT#1 旁的右側門':'right-hand door beside BT#1','3D線材區左側通道的門':'door in the passage left of the 3D filament area','右側辦公室旁通道的門':'door in the passage beside the right-hand office','6號倉庫上方的大門':'large top door of Warehouse 6','真空PUMP室右側的虛線門':'dashed door on the right of the vacuum pump room','PP抽料區下方的門':'bottom door of the PP suction area','廁所上方的門':'top door of the restroom','上方空壓機區左側的門':'left door of the upper air compressor area','上方空壓機區右側的門':'right door of the upper air compressor area','模具&文件室左側的門':'left door of the mold & document room','模具&文件室右側小間的門':'door of the small room right of the mold & document room','獨立粉碎間上方的門':'top door of the separate crushing room',
+'6號倉庫':'Warehouse 6','瓶胚暫存區':'Preform storage area','PC#1 區':'PC#1 area','Husky#4 區':'Husky#4 area','Husky#5 區':'Husky#5 area','碼頭':'Loading dock','空壓機區':'Air compressor area','空壓機區（下方）':'Air compressor area (lower)','下方未標名空間':'Unnamed space (lower)','左上小間':'Small room (upper left)','真空PUMP室旁通道':'Passage beside the vacuum pump room','真空PUMP室':'Vacuum pump room','空壓機區（上方）':'Air compressor area (upper)','Husky#3、JW、CM#2 機台區':'Husky#3, JW, CM#2 area','PS#1 區':'PS#1 area','PS#1 左側小間':'Small room left of PS#1','換鞋室':'Shoe-changing room','換鞋室（中央）':'Shoe-changing room (center)','雙星成型區':'雙星 molding area','SBO#4 區':'SBO#4 area','粉碎區':'Crushing area','包裝區':'Packaging area','粉碎區旁小間':'Small room beside the crushing area','ASANO#1 旁小間':'Small room beside ASANO#1','ASANO#1 區':'ASANO#1 area','PP#1 旁小間':'Small room beside PP#1','PP#1 區':'PP#1 area','3D線材區':'3D filament area','3D線材區左側通道':'Passage left of the 3D filament area','CB#1、EB#1 及打包區':'CB#1, EB#1 and packing area','廁所':'Restroom','值班室':'Duty room','值班室旁小間':'Small room beside the duty room','會議室':'Meeting room','會議室旁通道':'Passage beside the meeting room','換鞋室（右側）':'Shoe-changing room (right)','品管室':'QC room','抽料區':'Material suction area','粉碎室':'Crushing room','模具&文件室':'Mold & document room','模具&文件室右側小間':'Small room right of the mold & document room','更衣室（品管室旁）':'Changing room (beside QC)','辦公室（上）':'Office (upper)','變電室':'Substation room','模具室（變電室旁）':'Mold room (beside the substation)','保全室':'Security room','更衣室（模具室旁）':'Changing room (beside the mold room)','模具室（右下）':'Mold room (lower right)','PP抽料區':'PP suction area','辦公室（下）':'Office (lower)','辦公室間通道':'Passage between the offices','獨立粉碎間':'Separate crushing room','獨立粉碎間下方小間':'Small room below the separate crushing room','吸菸區、資源回收區':'Smoking and recycling area','廠房外':'Outside the building',
+'雙星成型機':'雙星 molding machine','陸村裁切機（左）':'陸村 cutter (left)','陸村裁切機（右）':'陸村 cutter (right)','低底床打包機（中央）':'Low-bed packing machine (center)','低底床打包機（下方）':'Low-bed packing machine (lower)','膠模機（EB#1 旁）':'Film machine 膠模機 (beside EB#1)','膠模機（下方）':'Film machine 膠模機 (lower)'};
+/* 地圖上的短標籤：[文字, 字級] */
+const ME={'6號倉庫':['Warehouse 6',24],'碼頭':['Loading dock',15],'空壓機區':['Air compressors',16],'瓶胚暫存區':['Preform\nstorage',17],'真空PUMP室':['Vacuum\npump room',16],'換鞋室':['Shoe room',12.5],'雙星成型區':['雙星 molding',16],'3D線材區':['3D filament',16],'粉碎區':['Crushing',13],'包裝區':['Packaging',12],'廁所':['Restroom',12.5],'值班室':['Duty',12.5],'會議室':['Meeting',11],'資源回收區':['Recycling',12.5],'吸菸區':['Smoke',11.5],'模具&文件室':['Mold &\ndocuments',16],'品管室':['QC room',15],'抽料區':['Material suction',17],'粉碎室':['Crushing\nroom',14],'更衣室':['Lockers',11],'辦公室':['Office',18],'變電室':['Substation',14],'模具室':['Mold room',15],'保全室':['Security',16],'PP抽料區':['PP suction',16],'粉碎':['Crush',12],'雙星成型機':['雙星',16],'陸村裁切機':['陸村 cutter',12],'膠模機':['Film',14],'低底床打包機':['Low-bed packer',14],'隆二路':['隆二路 Rd.',18],'隆一路':['隆一路 Rd.',18]};
+
 const ML={'6號倉庫':['Kho số 6',24],'碼頭':['Bến xuất hàng',15],'空壓機區':['Khu máy nén khí',15],'瓶胚暫存區':['Khu tạm trữ\nphôi chai',16],'真空PUMP室':['Phòng bơm\nchân không',16],'換鞋室':['P. thay giày',12.5],'雙星成型區':['Khu thành hình 雙星',15],'3D線材區':['Khu sợi 3D',16],'粉碎區':['Nghiền',14],'包裝區':['Đóng gói',12],'廁所':['Nhà vệ sinh',12],'值班室':['P. trực',12],'會議室':['P. họp',12],'資源回收區':['Khu tái chế',12],'吸菸區':['Hút\nthuốc',11.5],'模具&文件室':['Phòng khuôn\n& hồ sơ',16],'品管室':['Phòng QC',15],'抽料區':['Khu hút liệu',16],'粉碎室':['Phòng\nnghiền',15],'更衣室':['Thay\nđồ',11.5],'辦公室':['Văn phòng',16],'變電室':['P. biến điện',13],'模具室':['P. khuôn',14],'保全室':['Phòng\nbảo vệ',15],'PP抽料區':['Khu hút liệu PP',14],'粉碎':['Nghiền',11],'雙星成型機':['Máy 雙星',14],'陸村裁切機':['Máy cắt 陸村',11.5],'膠模機':['Máy\nmàng',12],'低底床打包機':['Máy đóng kiện',14],'隆二路':['Đường 隆二路',20],'隆一路':['Đường 隆一路',20]};
-const u=()=>UI[lang],T=s=>lang=='vi'?VI[s]||s:s;
+/* 中文名稱 → 日文（可在這裡修改用詞） */
+const JA={'隆二路側':'隆二路側','隆一路側':'隆一路側','廠房右側':'工場の右側',
+'抽料區上方的門':'材料吸引エリア上側のドア','右側辦公室下方的門':'右側事務所の下側のドア','BT#1 旁的右側門':'BT#1 横の右側ドア','3D線材區左側通道的門':'3Dフィラメントエリア左側通路のドア','右側辦公室旁通道的門':'右側事務所横の通路のドア','6號倉庫上方的大門':'6号倉庫上側の大扉','真空PUMP室右側的虛線門':'真空ポンプ室右側の点線のドア','PP抽料區下方的門':'PP材料吸引エリア下側のドア','廁所上方的門':'トイレ上側のドア','上方空壓機區左側的門':'上側コンプレッサーエリアの左ドア','上方空壓機區右側的門':'上側コンプレッサーエリアの右ドア','模具&文件室左側的門':'金型・書類室の左ドア','模具&文件室右側小間的門':'金型・書類室右側の小部屋のドア','獨立粉碎間上方的門':'独立粉砕室の上側のドア',
+'6號倉庫':'6号倉庫','瓶胚暫存區':'プリフォーム仮置きエリア','PC#1 區':'PC#1 エリア','Husky#4 區':'Husky#4 エリア','Husky#5 區':'Husky#5 エリア','碼頭':'荷積み場','空壓機區':'コンプレッサーエリア','空壓機區（下方）':'コンプレッサーエリア（下側）','下方未標名空間':'名称なしの部屋（下側）','左上小間':'左上の小部屋','真空PUMP室旁通道':'真空ポンプ室横の通路','真空PUMP室':'真空ポンプ室','空壓機區（上方）':'コンプレッサーエリア（上側）','Husky#3、JW、CM#2 機台區':'Husky#3・JW・CM#2 エリア','PS#1 區':'PS#1 エリア','PS#1 左側小間':'PS#1 左側の小部屋','換鞋室':'靴の履き替え室','換鞋室（中央）':'靴の履き替え室（中央）','雙星成型區':'雙星 成形エリア','SBO#4 區':'SBO#4 エリア','粉碎區':'粉砕エリア','包裝區':'包装エリア','粉碎區旁小間':'粉砕エリア横の小部屋','ASANO#1 旁小間':'ASANO#1 横の小部屋','ASANO#1 區':'ASANO#1 エリア','PP#1 旁小間':'PP#1 横の小部屋','PP#1 區':'PP#1 エリア','3D線材區':'3Dフィラメントエリア','3D線材區左側通道':'3Dフィラメントエリア左側の通路','CB#1、EB#1 及打包區':'CB#1・EB#1・梱包エリア','廁所':'トイレ','值班室':'当直室','值班室旁小間':'当直室横の小部屋','會議室':'会議室','會議室旁通道':'会議室横の通路','換鞋室（右側）':'靴の履き替え室（右側）','品管室':'品質管理室','抽料區':'材料吸引エリア','粉碎室':'粉砕室','模具&文件室':'金型・書類室','模具&文件室右側小間':'金型・書類室右側の小部屋','更衣室（品管室旁）':'更衣室（品質管理室横）','辦公室（上）':'事務所（上側）','變電室':'変電室','模具室（變電室旁）':'金型室（変電室横）','保全室':'保安室','更衣室（模具室旁）':'更衣室（金型室横）','模具室（右下）':'金型室（右下）','PP抽料區':'PP材料吸引エリア','辦公室（下）':'事務所（下側）','辦公室間通道':'事務所間の通路','獨立粉碎間':'独立粉砕室','獨立粉碎間下方小間':'独立粉砕室下の小部屋','吸菸區、資源回收區':'喫煙所・リサイクル置き場','廠房外':'建物の外',
+'雙星成型機':'雙星 成形機','陸村裁切機（左）':'陸村 裁断機（左）','陸村裁切機（右）':'陸村 裁断機（右）','低底床打包機（中央）':'低床梱包機（中央）','低底床打包機（下方）':'低床梱包機（下側）','膠模機（EB#1 旁）':'フィルム機 膠模機（EB#1 横）','膠模機（下方）':'フィルム機 膠模機（下側）'};
+const MJ={'6號倉庫':['6号倉庫',24],'碼頭':['荷積み場',15],'空壓機區':['コンプレッサー',16],'瓶胚暫存區':['プリフォーム\n仮置き',17],'真空PUMP室':['真空ポンプ室',17],'換鞋室':['靴履替室',12.5],'雙星成型區':['雙星 成形',17],'3D線材區':['3Dフィラメント',16],'粉碎區':['粉砕',14],'包裝區':['包装',13],'廁所':['トイレ',13],'值班室':['当直室',12.5],'會議室':['会議室',12.5],'資源回收區':['リサイクル',12],'吸菸區':['喫煙所',12],'模具&文件室':['金型・書類室',17],'品管室':['品質管理',16],'抽料區':['材料吸引',18],'粉碎室':['粉砕室',17],'更衣室':['更衣室',12],'辦公室':['事務所',18],'變電室':['変電室',17],'模具室':['金型室',17],'保全室':['保安室',17],'PP抽料區':['PP材料吸引',16],'粉碎':['粉砕',14],'雙星成型機':['雙星成形機',15],'陸村裁切機':['陸村裁断機',13],'膠模機':['フィルム',10.5],'低底床打包機':['低床梱包機',15]};
+const u=()=>UI[lang],DICT={vi:VI,en:EN,ja:JA},MAPL={vi:ML,en:ME,ja:MJ},T=s=>DICT[lang]&&DICT[lang][s]||s;
 const zoneOf=(x,y)=>{for(const z of Z)for(const r of z.slice(2))if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])return z;return null};
 
 /* ---- 可通行格網：牆不可走，門可走 ---- */
@@ -343,6 +378,14 @@ const USE={zh:{ext:['滅火器使用步驟',['拉：拉開安全插銷','瞄：�
 hyd:['室內消防栓使用步驟',['按下手動警報按鈕通報','打開箱門，把水帶全部拉出，避免打結','一人握緊瞄子（噴頭），另一人慢慢打開水閥','對準火焰根部射水'],'最好兩人一起操作。電氣設備未斷電前不可用水。實際步驟以箱上標示與廠內訓練為準。'],
 sign:['緊急出口提醒',['先摸門板或門把，發燙就不要開，改走另一條路','有煙時放低身體，沿牆前進','離開後隨手關門，不要再回頭拿東西'],'這是原圖標示的緊急出口位置。'],
 aid:['急救設備提醒',['先確認現場安全再靠近傷者','傷勢嚴重或意識不清，立刻通知警衛室，撥 1119'],'內容物與保管人請依廠內規定。']},
+en:{ext:['How to use a fire extinguisher',['Pull: pull out the safety pin','Aim: aim the nozzle at the base of the fire','Squeeze: squeeze the handle firmly','Sweep: sweep side to side, stay upwind and keep your way out clear'],'Only for small fires that have just started. If the fire grows or the smoke thickens, leave at once and close the door.'],
+hyd:['How to use the indoor fire hydrant',['Press the manual alarm button to report the fire','Open the box and pull the hose out fully, avoiding kinks','One person holds the nozzle tightly while the other slowly opens the valve','Spray water at the base of the fire'],'Best done by two people. Do not use water on electrical equipment until the power is off. Follow the label on the box and plant training.'],
+sign:['Emergency exit reminder',['Touch the door or handle first. If it is hot, do not open it; use another route','In smoke, stay low and move along the wall','Close the door behind you and never go back for belongings'],'This is an emergency exit location marked on the original plan.'],
+aid:['First aid reminder',['Make sure the scene is safe before approaching the injured person','If the injury is serious or the person is unconscious, notify the guard room at once, dial 1119'],'Contents and the person in charge follow plant rules.']},
+ja:{ext:['消火器の使い方',['安全ピンを抜く','ノズルを火の根元に向ける','レバーを強く握る','左右に掃くように放射する。風上に立ち、逃げ道を確保する'],'出火直後の小さな火にだけ使えます。火や煙が大きくなったら、すぐに離れてドアを閉めてください。'],
+hyd:['屋内消火栓の使い方',['手動警報ボタンを押して知らせる','扉を開け、ホースを全部引き出す。ねじれに注意','1人がノズルをしっかり持ち、もう1人がゆっくりバルブを開ける','火の根元に向けて放水する'],'2人での操作が安全です。電気設備は電源が切れるまで水をかけないでください。実際の手順は、箱の表示と工場の訓練に従ってください。'],
+sign:['避難時の注意',['ドアや取っ手に触れ、熱ければ開けずに別の経路へ','煙があるときは姿勢を低くし、壁に沿って進む','外に出たらドアを閉め、荷物を取りに戻らない'],'元の図面に表示されている非常口の位置です。'],
+aid:['救急用品の注意',['周囲の安全を確認してから、けが人に近づく','重傷または意識がない場合は、すぐに警備室へ電話、1119'],'中身と管理者は工場の規定に従ってください。']},
 vi:{ext:['Cách dùng bình chữa cháy',['Rút: rút chốt an toàn','Ngắm: hướng vòi vào gốc lửa','Bóp: bóp mạnh tay cầm','Quét: quét vòi qua lại, đứng đầu hướng gió và luôn chừa lối thoát'],'Chỉ dùng khi đám cháy còn nhỏ. Nếu lửa lớn hơn hoặc khói dày, hãy rời đi ngay và đóng cửa lại.'],
 hyd:['Cách dùng họng nước chữa cháy trong nhà',['Nhấn nút báo cháy','Mở tủ, kéo hết vòi ra, tránh để vòi bị xoắn','Một người giữ chặt đầu phun, người kia từ từ mở van nước','Phun nước vào gốc lửa'],'Nên có hai người cùng thao tác. Không dùng nước khi thiết bị điện chưa ngắt điện. Làm theo hướng dẫn trên tủ và nội dung huấn luyện của nhà máy.'],
 sign:['Lưu ý khi thoát hiểm',['Chạm thử cửa hoặc tay nắm; nếu nóng thì không mở, hãy đi đường khác','Khi có khói, cúi thấp người và đi dọc theo tường','Ra ngoài rồi đóng cửa lại, không quay lại lấy đồ'],'Đây là vị trí lối thoát hiểm ghi trên sơ đồ gốc.'],
@@ -401,7 +444,7 @@ function locate(x,y,name){
  $('marks').classList.add('dim');$('routes').innerHTML=(B?`<g id="alt" class="hide">${draw(B.line,'#16191a',1)}</g>`:'')+draw(A.line,'var(--route)');focus(A.line);act(A.line);
  const sg=e=>e.sign?u().yes:u().no,sA=steps(A.raw,a),way=sA.w,go1=u().first(u().d[way]);
  say(`${AR[way]} ${go1}`);
- $('info').innerHTML=title+`<p class="big">${go1}</p>${li(sA)}<p class="mute">${APPROVED?'':u().ref}${lang=='vi'?' ':''}${sg(a)}</p>${ASSEMBLY?`<p>${u().asm}<b>${esc(ASSEMBLY)}</b></p>`:''}`+eq+call()+(B?`<details><summary>${u().alt}</summary>${li(steps(B.raw,b))}<p class="mute">${sg(b)}</p></details>`:`<p class="red">${u().one}</p>`)+btn();const dt=$('info').querySelector('details');if(dt)dt.ontoggle=()=>$('alt').classList.toggle('hide',!dt.open)}
+ $('info').innerHTML=title+`<p class="big">${go1}</p>${li(sA)}<p class="mute">${APPROVED?'':u().ref}${lang=='zh'||lang=='ja'?'':' '}${sg(a)}</p>${ASSEMBLY?`<p>${u().asm}<b>${esc(ASSEMBLY)}</b></p>`:''}`+eq+call()+(B?`<details><summary>${u().alt}</summary>${li(steps(B.raw,b))}<p class="mute">${sg(b)}</p></details>`:`<p class="red">${u().one}</p>`)+btn();const dt=$('info').querySelector('details');if(dt)dt.ontoggle=()=>$('alt').classList.toggle('hide',!dt.open)}
 function show(i){again=()=>show(i);stopCam();cancelAnimationFrame(raf);const m=items[i],s=USE[lang][m.k],k=u().k[m.k],h=k[0]+(m.k=='ext'?` ${m.n} ${k[1]}`:'');$('routes').innerHTML='';$('me').innerHTML='';$('zone').innerHTML='';unmark();$('where').value='';mark([i]);
  $('marks').classList.remove('dim');say(`${h}｜${T(m.w)}`,m.k!='sign');
  $('info').innerHTML=`<h2>${esc(T(m.w))}</h2><p class="big ${m.k=='sign'?'':'eqb'}">${h}</p>${li(num(s[1]))}<p>${s[2]}</p>${call()}${btn()}`}
@@ -446,19 +489,19 @@ new MutationObserver(()=>{const p=$('info');p.classList.remove('in');void p.offs
 const labels=[...document.querySelectorAll('#plan .r,#plan .m,#plan .t')].map(d=>({d,e:d.querySelector('span')||d,zh:d.textContent,fs:d.style.fontSize}));
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
  const w=$('where').value,x=u();
- document.documentElement.lang=l=='vi'?'vi':'zh-Hant';document.title=x.title;
+ document.documentElement.lang=l=='zh'?'zh-Hant':l;document.title=x.title;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]);
- $('lang').textContent=x.other;$('lang').lang=l=='vi'?'zh-Hant':'vi';
+ $('lang').value=l;$('lang').setAttribute('aria-label',x.lang);
  view.setAttribute('aria-label',x.map);$('chips').setAttribute('aria-label',x.filter);$('zi').setAttribute('aria-label',x.zi);$('zo').setAttribute('aria-label',x.zo);$('zf').setAttribute('aria-label',x.full);
- for(const b of labels){const m=l=='vi'&&ML[b.zh];b.e.textContent=m?m[0]:b.zh;b.d.style.fontSize=m?m[1]+'px':b.fs}
+ for(const b of labels){const m=MAPL[l]&&MAPL[l][b.zh];b.e.textContent=m?m[0]:b.zh;b.d.style.fontSize=m?m[1]+'px':b.fs}
  if(document.documentElement.dataset.mode)setTimeout(()=>setMode(document.documentElement.dataset.mode));
  $('where').innerHTML=`<option value="">${x.pick}</option>`+L.map(([,...a],i)=>`<optgroup label="${x.g[i]}">${a.map(q=>`<option value="${q[0]}">${esc(T(q[1]))}</option>`).join('')}</optgroup>`).join('');$('where').value=w;
  $('chips').innerHTML=Object.keys(K).map(k=>`<button class="chip" data-k="${k}" aria-label="${x.k[k][0]} ${cnt[k]} ${x.k[k][1]}" aria-pressed="${k==lock}"><svg width="28" height="28" viewBox="-13 -13 26 26" font-weight="700" text-anchor="middle" aria-hidden="true">${ic[k](1)}</svg><span>${x.k[k][0]} ${cnt[k]}</span></button>`).join('');
- document.querySelectorAll('.mk').forEach(g=>{const m=items[g.dataset.i];g.setAttribute('aria-label',`${x.k[m.k][0]}${m.k=='ext'?' '+m.n+' '+x.k.ext[1]:''}，${T(m.w)}`)});
+ document.querySelectorAll('.mk').forEach(g=>{const m=items[g.dataset.i];g.setAttribute('aria-label',`${x.k[m.k][0]}${m.k=='ext'?' '+m.n+' '+x.k.ext[1]:''}${l=='zh'?'，':', '}${T(m.w)}`)});
  flash(lock);(again||home)();if(w)$('where').value=w}
 const setMode=m=>{document.documentElement.dataset.mode=m;try{localStorage.setItem('mode',m)}catch(e){}const s=u()[m=='dark'?'light':'dark'];$('mode').setAttribute('aria-label',s);$('mode').title=s};
 $('mode').onclick=()=>setMode(document.documentElement.dataset.mode=='dark'?'light':'dark');
-$('lang').onclick=()=>setLang(lang=='vi'?'zh':'vi');
+$('lang').onchange=e=>setLang(e.target.value);
 const row=matchMedia('(min-width:900px),(orientation:landscape) and (min-width:600px)'),zb=document.querySelector('.zoom');
 const put=()=>{if(row.matches)$('mode').before(zb);else document.querySelector('.pick').append(zb)};row.addEventListener('change',put);put();
 const lay=()=>{stopCam();closeUp=false;setZ(0)};
